@@ -1,5 +1,5 @@
 'use strict';
-const { NOTE_COUNT, DEFAULT_NOTES, MISSIONS, BUCKET, db, check, json, handler, body, cycle, parseRoster, adminOk, origin, missionStatus } = require('../../lib/manitto');
+const { SLOT_LABEL, missionText, spreadMissions, NOTE_COUNT, DEFAULT_NOTES, MISSIONS, BUCKET, db, check, json, handler, body, cycle, parseRoster, adminOk, origin, missionStatus } = require('../../lib/manitto');
 const crypto = require('node:crypto');
 
 async function loadAll(sb) {
@@ -13,7 +13,7 @@ function publicEvent(ev, people, req) {
   return {
     eventName: ev.event_name, groupMode: ev.group_mode, createdAt: ev.created_at, participantCount: people.length, giftLimit: ev.gift_limit,
     entryUrl: origin(req) + '/',
-    roster: people.map(p => ({ id: p.id, name: p.name, group: p.grp, birth: p.birth || '', pinSet: !!p.pin_hash, link: origin(req) + '/index.html?token=' + encodeURIComponent(p.token) }))
+    roster: people.map(p => ({ id: p.id, name: p.name, group: p.grp, dept: p.dept || '', pinSet: !!p.pin_hash, link: origin(req) + '/index.html?token=' + encodeURIComponent(p.token) }))
   };
 }
 async function clearEvidence(sb) {
@@ -50,9 +50,10 @@ module.exports = handler(async (req, res) => {
       for (const set of groups.values()) pairs.push(...cycle(set));
     } else pairs = cycle(participants);
     const assigned = new Map(pairs);
+    const spread = spreadMissions(participants.length);
     const rows = participants.map((p, i) => ({
-      id: p.id, seq: i + 1, name: p.name, grp: p.group, token: p.token, birth: p.birth,
-      recipient_id: assigned.get(p.id), mission: MISSIONS[crypto.randomInt(MISSIONS.length)]
+      id: p.id, seq: i + 1, name: p.name, grp: p.group, dept: p.dept || null, token: p.token,
+      recipient_id: assigned.get(p.id), mission: spread[i]
     }));
     // 행사 행을 먼저 넣어 중복 추첨을 막고(기본키 id=1), 실패하면 되돌림
     const evIns = await sb.from('manitto_event')
@@ -124,6 +125,7 @@ module.exports = handler(async (req, res) => {
     check(await sb.from('village_positions').delete().neq('pid', ''));
     check(await sb.from('village_events').delete().gte('id', 0));
     check(await sb.from('manitto_letters').delete().gte('id', 0));
+    check(await sb.from('manitto_mission_subs').delete().neq('pid', ''));
     check(await sb.from('manitto_participants').delete().neq('id', ''));
     check(await sb.from('manitto_event').delete().eq('id', 1));
     return json(res, 200, { ok: true });
@@ -137,32 +139,38 @@ module.exports = handler(async (req, res) => {
     return json(res, 200, { matches: people.map(x => ({ name: x.name, group: x.grp, recipient: byId.get(x.recipient_id)?.name || '오류' })) });
 
   if (action === 'missions' && req.method === 'GET') {
-    const submissions = people.map(p => ({ id: p.id, name: p.name, group: p.grp, mission: p.mission, ...missionStatus(p), imageId: p.image_path || null }));
-    const count = s => submissions.filter(x => x.status === s).length;
-    return json(res, 200, { submissions, stats: { all: submissions.length, pending: count('pending'), approved: count('approved'), rejected: count('rejected'), none: count('not_submitted') } });
-  }
-
-  if (action === 'pin-reset' && req.method === 'POST') {
-    const person = byId.get(String(body(req).id));
-    if (!person) throw Error('해당 참가자를 찾을 수 없습니다.');
-    check(await sb.from('manitto_participants').update({ pin_hash: null, login_fail: 0, locked_until: null }).eq('id', person.id));
-    return json(res, 200, { ok: true });
+    const subs = (await sb.from('manitto_mission_subs').select('*').then(check)) || [];
+    const order = { pending: 0, rejected: 1, approved: 2 };
+    const submissions = subs.filter(x => byId.has(x.pid)).map(x => {
+      const p = byId.get(x.pid);
+      return { id: x.pid + ':' + x.slot, name: p.name, group: p.grp, slot: x.slot,
+        mission: SLOT_LABEL[x.slot] + ' · ' + String(missionText(p, x.slot)).split('\n')[0],
+        ...missionStatus(x), imageId: x.image_path || null };
+    }).sort((a, b) => (order[a.status] - order[b.status]) || a.slot - b.slot);
+    const per = [0, 1, 2].map(slot => {
+      const rows = subs.filter(x => x.slot === slot);
+      return { label: SLOT_LABEL[slot], submitted: rows.length, approved: rows.filter(x => x.status === 'approved').length, pending: rows.filter(x => x.status === 'pending').length };
+    });
+    return json(res, 200, { submissions, perSlot: per, total: people.length,
+      stats: { all: people.length, pending: subs.filter(x => x.status === 'pending').length, approved: subs.filter(x => x.status === 'approved').length, rejected: subs.filter(x => x.status === 'rejected').length, none: people.length * 3 - subs.length } });
   }
 
   if (action === 'review' && req.method === 'POST') {
     const b = body(req);
-    const person = byId.get(String(b.id));
-    if (!person || !person.mission_status) throw Error('해당 인증을 찾을 수 없습니다.');
+    const [pid, slotRaw] = String(b.id || '').split(':'), slot = Number(slotRaw);
+    if (!byId.has(pid) || ![0, 1, 2].includes(slot)) throw Error('해당 인증을 찾을 수 없습니다.');
     if (!['approved', 'rejected'].includes(b.status)) throw Error('승인 또는 반려 중 선택해주세요.');
-    check(await sb.from('manitto_participants')
-      .update({ mission_status: b.status, reviewed_at: new Date().toISOString(), feedback: String(b.feedback || '').slice(0, 250) })
-      .eq('id', person.id));
+    const upd = await sb.from('manitto_mission_subs')
+      .update({ status: b.status, reviewed_at: new Date().toISOString(), feedback: String(b.feedback || '').slice(0, 250) })
+      .eq('pid', pid).eq('slot', slot).select('pid').then(check);
+    if (!upd || !upd.length) throw Error('해당 인증을 찾을 수 없습니다.');
     return json(res, 200, { ok: true });
   }
 
   if (action === 'evidence' && req.method === 'GET') {
     const id = String(req.query.id || '');
-    if (!/^[A-Za-z0-9_-]{32}\.(png|jpg|webp)$/.test(id) || !people.some(x => x.image_path === id))
+    const owned = id && (await sb.from('manitto_mission_subs').select('pid').eq('image_path', id).then(check)).length;
+    if (!/^[A-Za-z0-9_-]{32}\.(png|jpg|webp)$/.test(id) || !owned)
       return json(res, 404, { error: '인증 사진을 찾지 못했어요.' });
     const dl = await sb.storage.from(BUCKET).download(id);
     if (dl.error || !dl.data) return json(res, 404, { error: '사진이 없습니다.' });
