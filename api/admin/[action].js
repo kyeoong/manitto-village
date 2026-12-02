@@ -1,5 +1,5 @@
 'use strict';
-const { SLOT_LABEL, missionText, spreadMissions, NOTE_COUNT, DEFAULT_NOTES, MISSIONS, BUCKET, db, check, json, handler, body, cycle, parseRoster, adminOk, origin, missionStatus } = require('../../lib/manitto');
+const { normBirth, baseName, SLOT_LABEL, missionText, spreadMissions, NOTE_COUNT, DEFAULT_NOTES, MISSIONS, BUCKET, db, check, json, handler, body, cycle, parseRoster, adminOk, origin, missionStatus } = require('../../lib/manitto');
 const crypto = require('node:crypto');
 
 async function loadAll(sb) {
@@ -13,7 +13,7 @@ function publicEvent(ev, people, req) {
   return {
     eventName: ev.event_name, groupMode: ev.group_mode, createdAt: ev.created_at, participantCount: people.length, giftLimit: ev.gift_limit,
     entryUrl: origin(req) + '/',
-    roster: people.map(p => ({ id: p.id, name: p.name, group: p.grp, dept: p.dept || '', pinSet: !!p.pin_hash, link: origin(req) + '/index.html?token=' + encodeURIComponent(p.token) }))
+    roster: people.map(p => ({ id: p.id, name: p.name, group: p.grp, dept: p.dept || '', pinSet: !!p.pin_hash, birthSet: !!p.birth, link: origin(req) + '/index.html?token=' + encodeURIComponent(p.token) }))
   };
 }
 async function clearEvidence(sb) {
@@ -52,7 +52,7 @@ module.exports = handler(async (req, res) => {
     const assigned = new Map(pairs);
     const spread = spreadMissions(participants.length);
     const rows = participants.map((p, i) => ({
-      id: p.id, seq: i + 1, name: p.name, grp: p.group, dept: p.dept || null, token: p.token,
+      id: p.id, seq: i + 1, name: p.name, grp: p.group, dept: p.dept || null, birth: p.birth || null, token: p.token,
       recipient_id: assigned.get(p.id), mission: spread[i]
     }));
     // 행사 행을 먼저 넣어 중복 추첨을 막고(기본키 id=1), 실패하면 되돌림
@@ -134,6 +134,30 @@ module.exports = handler(async (req, res) => {
   const { ev, people } = await loadAll(sb);
   if (!ev) return json(res, 404, { error: '먼저 마니또 추첨을 진행해주세요.' });
   const byId = new Map(people.map(p => [p.id, p]));
+
+  // 입장 정보 초기화: PIN·생년월일을 지워 다음 입장 때 새로 등록
+  if (action === 'pin-reset' && req.method === 'POST') {
+    const p = byId.get(String(body(req).id || ''));
+    if (!p) throw Error('참가자를 찾지 못했어요.');
+    check(await sb.from('manitto_participants').update({ pin_hash: null, birth: null, login_fail: 0, locked_until: null }).eq('id', p.id));
+    return json(res, 200, { ok: true });
+  }
+  // 추첨 후 생년월일 등록: "이름,생년월일" 또는 "이름,부서,생년월일" 줄 단위
+  if (action === 'births' && req.method === 'POST') {
+    const raw = String(body(req).lines || ''); if (raw.length > 24000) throw Error('너무 깁니다.');
+    let updated = 0; const missing = [];
+    for (const line of raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+      const cols = line.split(/[,\t|]/).map(x => x.trim()).filter(Boolean);
+      const bi = cols.findIndex((c, k) => k > 0 && normBirth(c)); if (bi < 0) { if (!/이름|성명/.test(line)) missing.push(line + ' (생년월일 없음)'); continue; }
+      const birth = normBirth(cols[bi]), name = cols[0].replace(/\s+/g, ''), dept = cols.find((c, k) => k > 0 && k !== bi) || '';
+      let cand = people.filter(p => p.name.replace(/\s+/g, '') === name);
+      if (!cand.length) cand = people.filter(p => baseName(p.name) === baseName(name));
+      if (cand.length > 1 && dept) cand = cand.filter(p => (p.dept || '') === dept || (p.grp || '') === dept);
+      if (cand.length !== 1) { missing.push(cols[0] + (cand.length ? ' (동명이인: 부서도 적어주세요)' : ' (명단에 없음)')); continue; }
+      check(await sb.from('manitto_participants').update({ birth }).eq('id', cand[0].id)); updated++;
+    }
+    return json(res, 200, { updated, missing });
+  }
 
   if (action === 'matches' && req.method === 'GET')
     return json(res, 200, { matches: people.map(x => ({ name: x.name, group: x.grp, recipient: byId.get(x.recipient_id)?.name || '오류' })) });
