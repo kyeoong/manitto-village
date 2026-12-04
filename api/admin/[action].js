@@ -142,13 +142,13 @@ module.exports = handler(async (req, res) => {
     check(await sb.from('manitto_participants').update({ pin_hash: null, birth: null, login_fail: 0, locked_until: null }).eq('id', p.id));
     return json(res, 200, { ok: true });
   }
-  // 추첨 후 생년월일 등록: "이름,생년월일" 또는 "이름,부서,생년월일" 줄 단위
+  // 추첨 후 생일 등록: "이름,생일(1208)" 또는 "이름,부서,생일" 줄 단위
   if (action === 'births' && req.method === 'POST') {
     const raw = String(body(req).lines || ''); if (raw.length > 24000) throw Error('너무 깁니다.');
     let updated = 0; const missing = [];
     for (const line of raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
       const cols = line.split(/[,\t|]/).map(x => x.trim()).filter(Boolean);
-      const bi = cols.findIndex((c, k) => k > 0 && normBirth(c)); if (bi < 0) { if (!/이름|성명/.test(line)) missing.push(line + ' (생년월일 없음)'); continue; }
+      const bi = cols.findIndex((c, k) => k > 0 && normBirth(c)); if (bi < 0) { if (!/이름|성명/.test(line)) missing.push(line + ' (생일 없음)'); continue; }
       const birth = normBirth(cols[bi]), name = cols[0].replace(/\s+/g, ''), dept = cols.find((c, k) => k > 0 && k !== bi) || '';
       let cand = people.filter(p => p.name.replace(/\s+/g, '') === name);
       if (!cand.length) cand = people.filter(p => baseName(p.name) === baseName(name));
