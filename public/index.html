@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<meta name="theme-color" content="#365c53"><title>2026 마니또 산타마을 | 실시간 멀티플레이</title>
+<meta name="theme-color" content="#365c53"><title>2026 선도소프트 마니또 마을</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--fg:#f8f4f9;--muted:#b0b4d3;--gold:#ffda87;--mint:#94f3da;--border:rgba(255,255,255,.16)}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:'Nunito','Noto Sans KR',system-ui,sans-serif;background:#11152f;color:var(--fg);overscroll-behavior:none}#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 66% 72% at 50% 42%,transparent 45%,rgba(11,9,30,.5) 100%),linear-gradient(0deg,rgba(9,10,27,.66),transparent 29%);}
@@ -50,7 +50,7 @@ h1{color:#315b48;text-shadow:none;font-size:clamp(31px,3.5vw,47px);line-height:1
 .login-box label{display:block;font-size:12px;font-weight:900;color:#7a5a3a;margin:8px 0 4px}.login-box select{width:100%;border:2px solid #dfc19c;border-radius:12px;padding:11px 10px;font-size:15px;font-family:inherit;background:#fffef8;color:#4d3b2a}.login-box input{width:100%;border:2px solid #dfc19c;border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fffef8;color:#4d3b2a}.login-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.login-help{font-size:11.5px;color:#8b7356;margin:10px 0 12px;line-height:1.5}.logout-link{display:block;margin-top:10px;border:none;background:none;color:#a0784f;text-decoration:underline;font-size:12px;cursor:pointer;font-family:inherit}
 .nameflag.zoneflag{background:#3d6b58e6;color:#fff6dc;border-color:#fff1c8;font-size:13px;padding:7px 13px}
 .pill.alert{background:#ffd9c2;color:#a3402e;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
-.near-hint{position:absolute;z-index:4;left:50%;bottom:170px;transform:translateX(-50%);background:#fff7e3f2;color:#6b4a2b;border:2px solid #f3d29c;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}.near-hint.show{opacity:1}
+.near-hint{font-family:inherit;position:absolute;z-index:6;left:50%;bottom:170px;transform:translateX(-50%);background:#fff7e3f2;color:#6b4a2b;border:2px solid #f3d29c;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}.near-hint.show{opacity:1}
 .mobile-act{position:absolute;right:18px;z-index:5;display:none;border:none;border-radius:16px;background:#ffe1a7;color:#6e4a2b;width:58px;height:54px;font-size:22px;font-weight:900}
 @media(max-width:760px){.top-pills .pill{white-space:nowrap}.brand>span:not(.brand-icon){display:none}.top-pills #onlineIndicator{max-width:118px;overflow:hidden;text-overflow:ellipsis;font-size:10px}.top-pills{flex-wrap:nowrap}.mobile-act{display:block}.near-hint{bottom:150px;font-size:12px}}
 .roulette-window{margin:20px auto 10px;padding:22px 10px;border-radius:18px;background:linear-gradient(120deg,#fff1bb,#ffdfb7);border:3px dashed #e4a73d;min-height:86px;display:grid;place-items:center}
@@ -64,6 +64,30 @@ h1{color:#315b48;text-shadow:none;font-size:clamp(31px,3.5vw,47px);line-height:1
 .post-pane{max-height:46vh;overflow:auto}.post-pane label{display:block;font-size:13px;font-weight:900;color:#795e45;margin:12px 0 6px}.post-pane select,.post-pane textarea{width:100%;border:2px solid #dfc19c;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;background:#fffef8}.post-pane label.check{display:flex;gap:8px;align-items:center}.post-note{font-size:11.5px;color:#9a8466;margin:8px 0 12px}
 .letter{background:#fffdf5;border:2px solid #f0e0bf;border-radius:14px;padding:12px 14px;margin-bottom:9px}.letter.new{border-color:#e77b63;box-shadow:0 0 0 3px #ffd9c2}.letter-from{font-weight:900;font-size:12.5px;color:#a0622f}.letter-body{font-size:14.5px;color:#4d4337;line-height:1.6;margin:6px 0;white-space:pre-wrap;word-break:break-word}.letter-at{font-size:11px;color:#b3a28a;text-align:right}.post-empty{text-align:center;color:#9a8466;padding:24px 8px}
 #missionTask,#resultMission{white-space:pre-wrap}.mission-modal .tabs{margin:10px 0 12px}
+
+/* v4.2 — 미션 가독성(검정), 선물 안내, 접속 알림, 뿅 팝업 */
+.mission div,.mission #resultMission,.mission #resultCommon,.mission #missionTask{color:#1d1d1f!important;font-size:14px;line-height:1.75}
+.mission .mt{color:#8a4b2a!important;font-size:13px}
+.mission .gift-line{margin-top:14px;padding-top:10px;border-top:1px dashed #d9c3a5;color:#1d1d1f!important;font-weight:900;font-size:13.5px}
+#resultCommon{white-space:pre-wrap}
+.intro h1 em.sundo{color:#3f9b4f;font-style:normal}
+#joinFeed{position:fixed;left:16px;top:78px;z-index:35;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:min(360px,80vw)}
+#joinFeed .jf{background:rgba(255,250,238,.96);color:#3c3127;border:1px solid #f0d9b5;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;box-shadow:0 6px 18px #0002;animation:jfIn .35s ease-out both}
+#joinFeed .jf.out{animation:jfOut .5s ease-in forwards}
+@keyframes jfIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes jfOut{to{opacity:0;transform:translateY(-6px)}}
+#popLayer{position:fixed;inset:0;pointer-events:none;z-index:28;overflow:hidden}
+#popLayer .pop{position:absolute;left:0;top:0;font-weight:900;font-size:30px;color:#ff4f5e;-webkit-text-stroke:2px #fff;text-shadow:0 3px 0 #fff,0 6px 14px #0004;white-space:nowrap}
+.lite-btn{position:fixed;right:14px;bottom:34px;z-index:26;pointer-events:auto;border:1px solid #ecd6b3;background:rgba(255,250,238,.92);color:#5a4632;font:800 12px/1 inherit;font-family:inherit;padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px #0002}
+.lite-btn:hover{background:#fff3da}
+@media(max-width:760px){.lite-btn{bottom:auto;top:118px;right:10px;font-size:11px;padding:6px 10px}}
+.near-hint.show{pointer-events:auto;cursor:pointer}
+.near-hint.show:hover{background:#fff0cf}
+.touch .near-hint{bottom:158px;padding:13px 22px;font-size:15px;border-width:3px;border-color:#f0b860;background:linear-gradient(180deg,#fff9ea,#ffe7b8);box-shadow:0 6px 18px #0003;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.touch .near-hint.show{animation:hintPulse 1.6s ease-in-out infinite}
+.touch .near-hint:active{transform:translateX(-50%) scale(.95)}
+@keyframes hintPulse{0%,100%{box-shadow:0 6px 18px #0003,0 0 0 0 #ffc46b88}50%{box-shadow:0 6px 18px #0003,0 0 0 9px #ffc46b00}}
+.touch #openGift{display:none!important}
 </style>
 </head>
 <body>
@@ -393,22 +417,22 @@ h1{color:#315b48;text-shadow:none;font-size:clamp(31px,3.5vw,47px);line-height:1
 <circle cx="500" cy="311" r="2.9" fill="#fff7e0" opacity="0.80"/>
 </svg>
 <canvas id="world" aria-label="크리스마스 3D 마니또 마을"></canvas><div id="vignette"></div>
-<div class="topbar"><div class="brand"><span class="brand-icon">🎄</span><span>MANITTO <span style="color:var(--gold)">WORLD</span><span style="font-weight:700;font-size:10px;vertical-align:top;margin-left:4px;color:#bbbfdf">2026</span></span></div><div class="top-pills"><span class="pill hide-sm" id="zonePill">📍 🎄 광장</span><button class="pill mission-top" id="notesPill" type="button">📜 0/12</button><button class="pill mission-top" id="mailPill" type="button">📮 우체통</button><span class="pill hide-sm" id="modePill">🎅 우리 회사 산타마을</span><button class="pill mission-top" id="missionTop" type="button">📸 미션 인증</button><span class="pill hide-sm">🎁 선물 <strong>15,000원</strong></span></div></div>
-<div class="intro" id="intro"><div class="eyebrow">WELCOME TO SANTA VILLAGE · 2026</div><h1>반짝반짝,<br><em>우리들의</em><br>마니또 산타마을!</h1><p class="sub">황금빛 전구가 반짝이는 겨울 마을!<br>친구들과 함께 크리스마스 광장으로 걸어가<br>나만의 비밀 선물 상자를 열어보세요.</p><div id="demoSelectWrap" class="demo-select"><label for="demoNumber">🎁 체험할 참가자 번호 <b>(1~70)</b></label><select id="demoNumber" aria-label="체험 참가자 선택"></select><p>체험에서는 번호 변경이 가능합니다. 실제 운영은 개인별 비밀 링크로 입장해요.</p></div><form id="loginWrap" class="login-box" style="display:none" autocomplete="off"><label for="loginName">이름</label><input id="loginName" placeholder="예: 홍길동" maxlength="40" autocomplete="off"><div class="login-row"><div><label for="loginBirth">생년월일 6자리</label><input id="loginBirth" inputmode="numeric" maxlength="10" placeholder="예: 900315" autocomplete="off"></div><div><label for="loginPin">PIN 숫자 4자리</label><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="new-password"></div></div><p class="login-help">🔐 <b>처음 입장</b>이면 지금 입력한 생년월일과 PIN이 내 입장 정보로 등록돼요. 꼭 기억해 주세요!</p><button class="main-btn" id="loginBtn" type="submit">🎄 산타마을 입장하기 →</button></form><button class="main-btn" id="start">🎄 산타마을 입장하기 <span>→</span></button><button type="button" id="logoutBtn" class="logout-link" style="display:none">다른 이름으로 입장하기</button><div class="tiny">🕹 이동 <b>W A S D</b> / 방향키 &nbsp; · &nbsp; E 상호작용 · Space 눈 · F 뿅망치<br><span id="welcome">체험용 모드 · 실제 배정은 운영자 링크로 입장</span></div></div>
+<div class="topbar"><div class="brand"><span class="brand-icon">🎄</span><span>SUNDO MANITTO <span style="color:var(--gold)">WORLD</span><span style="font-weight:700;font-size:10px;vertical-align:top;margin-left:4px;color:#bbbfdf">2026</span></span></div><div class="top-pills"><span class="pill hide-sm" id="zonePill">📍 🎄 광장</span><button class="pill mission-top" id="notesPill" type="button">📜 0/12</button><button class="pill mission-top" id="mailPill" type="button">📮 우체통</button><button class="pill mission-top" id="boardPill" type="button">💬 게시판</button><span class="pill hide-sm" id="modePill">🎅 선도소프트 마니또 마을</span><button class="pill mission-top" id="missionTop" type="button">📸 미션 인증</button><span class="pill hide-sm">🎁 선물 <strong>15,000원</strong></span></div></div>
+<div class="intro" id="intro"><div class="eyebrow">✦ WELCOME TO SUNDO VILLAGE · 2026 ✦</div><h1>🎄 두근두근<br><em class="sundo">선도소프트</em><br>마니또 마을 ✨</h1><p class="sub">🎁 한 해 동안 함께한 동료에게 몰래 마음을 전하는 시간.<br>🎄 크리스마스 광장으로 걸어가 비밀 선물 상자를 열어보세요!</p><div id="demoSelectWrap" class="demo-select"><label for="demoNumber">🎁 체험할 참가자 번호 <b>(1~78)</b></label><select id="demoNumber" aria-label="체험 참가자 선택"></select><p>체험에서는 번호 변경이 가능합니다. 실제 운영은 개인별 비밀 링크로 입장해요.</p></div><form id="loginWrap" class="login-box" style="display:none" autocomplete="off"><label for="loginName">이름</label><input id="loginName" placeholder="예: 홍길동" maxlength="40" autocomplete="off"><div class="login-row"><div><label for="loginBirth">생일 4자리 (월일)</label><input id="loginBirth" inputmode="numeric" maxlength="8" placeholder="예: 1208" autocomplete="off"></div><div><label for="loginPin">PIN 숫자 4자리</label><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="new-password"></div></div><p class="login-help">🔐 <b>처음 입장</b>이면 지금 입력한 생일과 PIN이 내 입장 정보로 등록돼요.</p><button class="main-btn" id="loginBtn" type="submit">🎄 마니또 마을 입장하기 →</button></form><button class="main-btn" id="start">🎄 마니또 마을 입장하기 <span>→</span></button><button type="button" id="logoutBtn" class="logout-link" style="display:none">다른 이름으로 입장하기</button><div class="tiny">🕹 이동 <b>W A S D</b> / 방향키 &nbsp; · &nbsp; E 상호작용 · Space 눈 · F 뿅망치<br><span id="welcome">체험용 모드 · 실제 배정은 운영자 링크로 입장</span></div></div>
 <div class="floating-label" id="chestLabel"><strong>🎁 산타의 비밀 선물 상자</strong><small>가까이 다가가서 열어보세요</small></div>
 <div class="hud" id="hud"><div class="hint glass">이동 <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> &nbsp; 상호작용 <span class="key">E</span> 눈 <span class="key">Space</span> 뿅망치 <span class="key">F</span></div><div class="progress glass"><span id="distanceLabel">선물 상자까지 이동 중</span><div class="bar"><div class="bar-inner" id="proBar"></div></div></div></div>
 <button id="openGift" class="floating-btn">🎁 비밀 선물 상자 열기 <span style="font-size:13px">[ E ]</span></button>
-<div id="joystick"><div id="stick"></div></div><button id="mobileOpen">✋ E</button><button id="mobileSnow" class="mobile-act" style="bottom:95px">❄️</button><button id="mobileBonk" class="mobile-act" style="bottom:160px">🔨</button><div id="nearHint" class="near-hint"></div>
-<div class="foot">SANTA VILLAGE · FRIENDS · CHRISTMAS 2026</div>
-<div id="toast" class="toast"></div>
+<div id="joystick"><div id="stick"></div></div><button id="mobileOpen">✋ E</button><button id="mobileSnow" class="mobile-act" style="bottom:95px">❄️</button><button id="mobileBonk" class="mobile-act" style="bottom:160px">🔨</button><button id="nearHint" class="near-hint" type="button"></button>
+<div class="foot">SUNDO VILLAGE · FRIENDS · CHRISTMAS 2026</div>
+<div id="toast" class="toast"></div><button id="liteBtn" class="lite-btn" type="button"></button><div id="joinFeed"></div><div id="popLayer"></div>
 <div class="overlay" id="rouletteOverlay"><div class="modal roulette-modal"><span class="gift-emoji">🎰</span><div class="overline">SPINNING THE SANTA ROULETTE</div><h2>나의 마니또는 과연…?</h2><div class="roulette-window"><div id="rouletteName">?</div></div><p id="rouletteHint">두근두근… 산타 룰렛이 돌아가는 중!</p></div></div>
 <div class="overlay" id="noteOverlay"><div class="modal note-modal"><button class="close" id="noteClose" aria-label="닫기">×</button><div id="noteIntro" class="note-intro"></div><div class="paper"><div id="noteTitle" class="paper-title"></div><div id="noteBody" class="paper-body"></div><div class="paper-sign">— 산타마을에서 ✉️</div></div><div id="noteCount" class="note-count"></div></div></div>
 <div class="overlay" id="notebookOverlay"><div class="modal"><button class="close" id="notebookClose" aria-label="닫기">×</button><span class="gift-emoji">📖</span><div class="overline">HIDDEN NOTES COLLECTION</div><h2>쪽지 도감</h2><p>마을 곳곳에 쪽지가 숨어 있어요. 나무는 <b>E</b>로 흔들고, 수상한 눈더미엔 <b>Space</b>로 눈을 뿌려봐요! 반짝이는 곳을 잘 보세요 ✨</p><div id="notebookList" class="notebook"></div></div></div>
-<div class="overlay" id="postOverlay"><div class="modal post-modal"><button class="close" id="postClose" aria-label="닫기">×</button><span class="gift-emoji">📮</span><div class="overline">SANTA VILLAGE POST</div><h2>산타 우체통</h2><div class="tabs" id="postTabs"><button type="button" data-tab="inbox">📬 받은 편지</button><button type="button" data-tab="write">✏️ 편지 쓰기</button><button type="button" data-tab="board">💬 게시판</button></div>
+<div class="overlay" id="postOverlay"><div class="modal post-modal"><button class="close" id="postClose" aria-label="닫기">×</button><span class="gift-emoji" id="postEmoji">📮</span><div class="overline" id="postOverline">SANTA VILLAGE POST</div><h2 id="postTitle">산타 우체통</h2><div class="tabs" id="postTabs"><button type="button" data-tab="inbox">📬 받은 편지</button><button type="button" data-tab="write">✏️ 편지 쓰기</button><button type="button" data-tab="board">💬 게시판</button></div>
 <div id="postInbox" class="post-pane"></div><div id="postBoard" class="post-pane"></div>
-<form id="postWrite" class="post-pane"><label for="postKind">보내는 방법</label><select id="postKind"><option value="board">💬 게시판에 붙이기 (모두가 읽어요)</option><option value="direct">✉️ 한 사람에게 보내기</option><option value="manitto">🎅 내 마니또에게 몰래 보내기</option></select><div id="postToWrap"><label for="postTo">받는 사람</label><select id="postTo"></select></div><label class="check"><input type="checkbox" id="postAnon" checked> 익명으로 보내기</label><label for="postBody">내용 (최대 500자)</label><textarea id="postBody" maxlength="500" rows="5" placeholder="따뜻한 한마디를 남겨주세요 ✨"></textarea><p class="post-note">※ 익명이어도 운영자는 보낸 사람을 확인할 수 있어요. 서로 기분 좋은 말만 나눠요!</p><button class="action-btn" id="postSend" type="submit">📮 보내기</button></form></div></div>
+<form id="postWrite" class="post-pane"><div id="postKindWrap"><label for="postKind">보내는 방법</label><select id="postKind"><option value="board">💬 게시판에 붙이기 (모두가 읽어요)</option><option value="direct">✉️ 한 사람에게 보내기</option><option value="manitto">🎅 내 마니또에게 몰래 보내기</option></select></div><div id="postToWrap"><label for="postTo">받는 사람</label><select id="postTo"></select></div><label class="check"><input type="checkbox" id="postAnon" checked> 익명으로 보내기</label><label for="postBody">내용 (최대 500자)</label><textarea id="postBody" maxlength="500" rows="5" placeholder="따뜻한 한마디를 남겨주세요 ✨"></textarea><p class="post-note">※ 익명이어도 운영자는 보낸 사람을 확인할 수 있어요. 서로 기분 좋은 말만 나눠요!</p><button class="action-btn" id="postSend" type="submit">📮 보내기</button></form></div></div>
 
-<div class="overlay" id="resultOverlay"><div class="modal"><button class="close" id="closeModal" aria-label="닫기">×</button><span class="gift-emoji">🎁</span><div class="overline">YOUR SECRET FRIEND HAS ARRIVED</div><h2 id="resultTitle">당신의 마니또가 공개됐어요!</h2><p id="resultDescription">이름은 비밀! 연말까지 몰래 챙겨주세요.</p><div class="name-card"><small>MY SECRET SANTA MISSION</small><strong id="resultName">?</strong><span style="font-size:12px;font-weight:900">이 분의 마니또가 되어주세요 💛</span></div><div class="mission"><div class="mt">✨ 당신의 비밀 미션</div><div id="resultMission">포스트잇에 마니또 초상화 그려주기</div><div style="margin-top:7px;color:#d8d5ee;font-size:12px">🎁 준비할 선물: 15,000원 이하</div></div><div class="actions"><button class="action-btn" id="copyResult">📋 나만 보기로 복사</button><button class="secondary-btn" id="backWorld">마을로 돌아가기</button><button class="secondary-btn" id="missionFromResult">📸 미션 인증하기</button></div><p style="font-size:11px;margin-bottom:0">⚠ 링크나 결과를 공개하면 비밀이 풀릴 수 있어요.</p></div></div>
+<div class="overlay" id="resultOverlay"><div class="modal"><button class="close" id="closeModal" aria-label="닫기">×</button><span class="gift-emoji">🎁</span><div class="overline">YOUR SECRET FRIEND HAS ARRIVED</div><h2 id="resultTitle">당신의 마니또가 공개됐어요!</h2><p id="resultDescription">이름은 비밀! 연말까지 몰래 챙겨주세요.</p><div class="name-card"><small>MY SECRET MANITTO MISSION</small><strong id="resultName">?</strong><span style="font-size:12px;font-weight:900">이 분의 마니또가 되어주세요 💚</span></div><div class="mission"><div class="mt">🎯 나의 개인 미션</div><div id="resultMission"></div><div class="mt" style="margin-top:12px">🤝 공통 미션 (모두 함께)</div><div id="resultCommon"></div><div class="gift-line">🎁 12월 31일 종무식에 15,000원 이하의 선물을 준비해주세요</div></div><div class="actions"><button class="action-btn" id="copyResult">📋 나만 보기로 복사</button><button class="secondary-btn" id="backWorld">마을로 돌아가기</button><button class="secondary-btn" id="missionFromResult">📸 미션 인증하기</button></div><p style="font-size:11px;margin-bottom:0">⚠ 링크나 결과를 공개하면 비밀이 풀릴 수 있어요.</p></div></div>
 <div class="overlay" id="missionOverlay"><div class="modal mission-modal"><button class="close" id="missionClose" aria-label="닫기">×</button><span class="gift-emoji">📮</span><div class="overline">MY LITTLE MISSION LOG</div><h2>미션 인증</h2><div class="tabs" id="missionTabs"><button type="button" data-slot="0">🎯 개인</button><button type="button" data-slot="1">🎨 공통①</button><button type="button" data-slot="2">🎵 공통②</button></div><div class="mission" style="text-align:left"><div class="mt" id="missionLabel">나의 개인 미션</div><div id="missionTask">마니또에게 포스트잇 초상화 그려주기</div></div><div id="missionStatusBox" class="status-info">📌 아직 인증 전이에요.</div><form id="missionForm"><label for="missionNote">✏️ 미션 완료 내용</label><textarea id="missionNote" rows="3" placeholder="예) 초상화 포스트잇을 몰래 전달했어요!" minlength="3" maxlength="500" required></textarea><label for="missionPhoto">📷 인증 사진 (JPG / PNG / WebP, 2MB 이하)</label><input type="file" id="missionPhoto" accept="image/png,image/jpeg,image/webp" required><img id="photoPreview" alt="선택한 인증 사진 미리보기" style="display:none"><button type="submit" id="submitMission" class="action-btn" style="margin-top:14px;width:100%">🌟 인증 제출하기</button></form><p class="demo-warning" id="missionWarning">※ 체험판에서는 현재 브라우저에만 저장됩니다. 실제 행사는 운영자 서버에 저장되어 검토됩니다.</p></div></div>
 <script>window.addEventListener('error',e=>{const w=document.getElementById('welcome');if(w)w.textContent='⚠ 오류: '+(e.message||e)})</script>
 <script data-module="village-renderer.js">
@@ -652,7 +676,7 @@ const FS_MAIN = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vNor; in vec3 vWorld; in vec4 vCol;
 uniform vec4 uColor; uniform float uGlow; uniform vec3 uCam, uSunDir, uSunCol, uSkyCol, uGndCol, uFogCol, uHorizon;
-uniform mat4 uShadowVP; uniform sampler2DShadow uShadow; uniform vec2 uShadowTexel;
+uniform mat4 uShadowVP; uniform sampler2DShadow uShadow; uniform vec2 uShadowTexel; uniform int uPCF;
 uniform vec4 uLP[16]; uniform vec3 uLC[16]; uniform int uLN; uniform vec2 uFog; uniform vec3 uGrade;
 out vec4 outColor;
 const vec2 PO[8]=vec2[8](vec2(-.94,-.40),vec2(.95,-.77),vec2(-.09,-.93),vec2(.34,.29),vec2(-.92,.46),vec2(-.82,-.92),vec2(.54,-.47),vec2(-.26,.73));
@@ -660,9 +684,9 @@ float shadowAt(vec3 p, vec3 n){
   vec4 s=uShadowVP*vec4(p+n*.045+uSunDir*.02,1.); vec3 c=s.xyz/s.w*.5+.5;
   if(c.x<.002||c.x>.998||c.y<.002||c.y>.998||c.z>1.) return 1.;
   float sum=texture(uShadow,vec3(c.xy,c.z-.0009));
-  for(int i=0;i<8;i++) sum+=texture(uShadow,vec3(c.xy+PO[i]*uShadowTexel*1.7,c.z-.0009));
+  for(int i=0;i<8;i++){ if(i>=uPCF)break; sum+=texture(uShadow,vec3(c.xy+PO[i]*uShadowTexel*1.7,c.z-.0009)); }
   float edge=smoothstep(0.,.06,min(min(c.x,1.-c.x),min(c.y,1.-c.y)));
-  return mix(1.,sum/9.,edge);
+  return mix(1.,sum/float(uPCF+1),edge);
 }
 vec3 shoulder(vec3 x){ const float k=.74; vec3 y=k+(1.-k)*(1.-exp(-(x-k)/(1.-k))); return mix(x,y,step(k,x)); }
 void main(){
@@ -703,7 +727,7 @@ void main(){ vec4 a=uInvVP*vec4(vUV,-1.,1.), b=uInvVP*vec4(vUV,1.,1.); vec3 d=no
   c=mix(c,uFogCol,smoothstep(.05,-.08,e)); o=vec4(c,1.); }`;
 const VS_SPRITE = `#version 300 es
 layout(location=0) in vec4 aP; layout(location=1) in vec4 aC;
-uniform mat4 uVP; uniform vec3 uCam, uCenter; uniform float uScale, uTime; uniform int uMode; out vec4 vC;
+uniform mat4 uVP; uniform vec3 uCam, uCenter; uniform float uScale, uTime, uGK, uMaxPt; uniform int uMode; out vec4 vC;
 void main(){ vec3 p=aP.xyz; float size=aP.w; vec4 c=aC;
  if(uMode==1){ float Wd=56., H=17.;
    p.y=mod(aP.y-uTime*(.55+aC.r*.75),H)-1.2;
@@ -712,7 +736,7 @@ void main(){ vec3 p=aP.xyz; float size=aP.w; vec4 c=aC;
    c=vec4(1.,1.,1.,.55+aC.b*.4);
  } else { float h=fract(sin(dot(p.xz,vec2(12.9898,78.233)))*43758.5453); c.a*=.72+.28*sin(uTime*(1.3+h*2.2)+h*30.); }
  vec3 tc=normalize(uCam-p); p+=tc*size*.55;
- vec4 clip=uVP*vec4(p,1.); gl_Position=clip; gl_PointSize=clamp(size*uScale/clip.w,1.,220.); vC=c; }`;
+ vec4 clip=uVP*vec4(p,1.); gl_Position=clip; gl_PointSize=clamp(size*uScale*uGK/clip.w,1.,uMaxPt); vC=c; }`;
 const FS_SPRITE = `#version 300 es
 precision highp float; precision highp int; in vec4 vC; uniform int uMode; out vec4 o;
 void main(){ vec2 d=gl_PointCoord*2.-1.; float r2=dot(d,d); if(r2>1.)discard;
@@ -732,12 +756,21 @@ function createRenderer(gl, opt = {}) {
   const lowQ = !!opt.low;
   const main = compile(gl, VS_MAIN, FS_MAIN), depth = compile(gl, VS_DEPTH, FS_DEPTH), sky = compile(gl, VS_SKY, FS_SKY), sprite = compile(gl, VS_SPRITE, FS_SPRITE);
   const SM = lowQ ? 1024 : 2048;
-  const shadowTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
-  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
-  const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  // 그림자 맵 2장: 움직이지 않는 마을은 한 번 그려 재사용(staticFbo), 매 프레임은 복사 후 사람·이펙트만 추가(fbo)
+  function depthTarget() {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return [t, f];
+  }
+  const [shadowTex, fbo] = depthTarget(), [, staticFbo] = depthTarget();
+  let shadowKey = '', hiddenN = -1;
+  // 품질 설정 (가벼운 모드에서 줄어듦)
+  const Q = { lite: lowQ, pcf: lowQ ? 3 : 8, lights: lowQ ? 6 : 16, far: lowQ ? 88 : 0, glowK: lowQ ? .8 : 1, maxPt: lowQ ? 90 : 220 };
+  function setLite(on) { Q.lite = !!on; Q.pcf = on ? 3 : 8; Q.lights = on ? 6 : 16; Q.far = on ? 88 : 0; Q.glowK = on ? .8 : 1; Q.maxPt = on ? 90 : 220; }
   const emptyVAO = gl.createVertexArray();
 
   function upload(v, vn, idx, inN) {
@@ -795,13 +828,16 @@ function createRenderer(gl, opt = {}) {
 
   /* draw(): 기존 코드와 같은 인자 (type,pos,scale,col,rot,alpha,glow) */
   function draw(type, pos, scale, col, rot = 0, alpha = 1, glowA = 0) {
-    const m = prims[type]; if (!m) return; const co = Math.cos(rot), s = Math.sin(rot);
-    const M = new Float32Array([co * scale[0], 0, -s * scale[0], 0, 0, scale[1], 0, 0, s * scale[2], 0, co * scale[2], 0, pos[0], pos[1], pos[2], 1]);
+    const m = prims[type]; if (!m) return;
+    const yw = Array.isArray(rot) ? rot[0] : rot, pt = Array.isArray(rot) ? rot[1] : 0, co = Math.cos(yw), s = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
+    // R = Ry(yaw)·Rx(pitch), 열 우선 행렬
+    const r00 = co, r10 = 0, r20 = -s, r01 = s * sp, r11 = cp, r21 = co * sp, r02 = s * cp, r12 = -sp, r22 = co * cp;
+    const M = new Float32Array([r00 * scale[0], r10 * scale[0], r20 * scale[0], 0, r01 * scale[1], r11 * scale[1], r21 * scale[1], 0, r02 * scale[2], r12 * scale[2], r22 * scale[2], 0, pos[0], pos[1], pos[2], 1]);
     if (pass === 'shadow') { if (alpha < .5 || glowA >= 1) return; gl.uniformMatrix4fv(depth.u.uModel, false, M); }
     else {
       const c = typeof col === 'string' ? hexCache(col) : col;
       gl.uniformMatrix4fv(main.u.uModel, false, M);
-      gl.uniformMatrix3fv(main.u.uNM, false, new Float32Array([co / scale[0], 0, -s / scale[0], 0, 1 / scale[1], 0, s / scale[2], 0, co / scale[2]]));
+      gl.uniformMatrix3fv(main.u.uNM, false, new Float32Array([r00 / scale[0], r10 / scale[0], r20 / scale[0], r01 / scale[1], r11 / scale[1], r21 / scale[1], r02 / scale[2], r12 / scale[2], r22 / scale[2]]));
       gl.uniform4f(main.u.uColor, c[0], c[1], c[2], alpha); gl.uniform1f(main.u.uGlow, glowA);
     }
     gl.bindVertexArray(m.va); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_INT, 0);
@@ -811,7 +847,7 @@ function createRenderer(gl, opt = {}) {
   let shadowVP = null, stats = { chunks: 0, shadowChunks: 0 };
   function computeShadow(focus) {
     const L = lookAt([ENV.sun[0] * 100, ENV.sun[1] * 100, ENV.sun[2] * 100], [0, 0, 0]);
-    const hs = 27, texel = hs * 2 / SM;
+    const hs = 33, texel = hs * 2 / SM;
     const cx = L[0] * focus[0] + L[4] * focus[1] + L[8] * focus[2] + L[12], cy = L[1] * focus[0] + L[5] * focus[1] + L[9] * focus[2] + L[13], cz = L[2] * focus[0] + L[6] * focus[1] + L[10] * focus[2] + L[14];
     const sx = Math.round(cx / texel) * texel, sy = Math.round(cy / texel) * texel;
     return mul4(ortho(sx - hs, sx + hs, sy - hs, sy + hs, -cz - 45, -cz + 45), L);
@@ -822,18 +858,30 @@ function createRenderer(gl, opt = {}) {
     const { vp, cam, width, height } = F;
     const fx = F.target[0] - cam[0], fz = F.target[2] - cam[2], fl = Math.hypot(fx, fz) || 1;
     const focus = [F.target[0] + fx / fl * 5, 0, F.target[2] + fz / fl * 5];
-    shadowVP = computeShadow(focus);
+    // 그림자 범위는 6m 격자 단위로만 옮겨서, 그 안에서는 마을 그림자를 다시 그리지 않음
+    const snap = [Math.round(focus[0] / 6) * 6, 0, Math.round(focus[2] / 6) * 6], key = snap[0] + ',' + snap[2];
+    const hn = F.hidden ? F.hidden.size : 0;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
-
-    // 1) 그림자 패스
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.6, 3.0);
     gl.useProgram(depth.p); pass = 'shadow'; cur = depth;
-    gl.uniformMatrix4fv(depth.u.uVP, false, shadowVP); gl.uniformMatrix4fv(depth.u.uModel, false, I4); setShake(depth, noShake);
-    const SP = planes(shadowVP); let sc = 0;
-    gl.bindVertexArray(world.va);
-    for (const c of world.chunks) if (!c.noCast && sphereIn(SP, c.c, c.r)) { gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_INT, c.off); sc++; }
-    drawGroups(SP, F, depth);
+    gl.uniformMatrix4fv(depth.u.uModel, false, I4); setShake(depth, noShake);
+    let sc = 0;
+    if (key !== shadowKey || hn !== hiddenN) {
+      shadowKey = key; hiddenN = hn; shadowVP = computeShadow(snap);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, staticFbo); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(depth.u.uVP, false, shadowVP);
+      const SP = planes(shadowVP);
+      gl.bindVertexArray(world.va);
+      let st = 0; for (const c of world.chunks) if (!c.noCast && sphereIn(SP, c.c, c.r)) { gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_INT, c.off); sc++; st += c.count / 3; }
+      stats.shadowTrisTotal = (stats.shadowTrisTotal || 0) + st;
+      drawGroups(SP, { hidden: F.hidden }, depth);
+      stats.shadowRebuilds = (stats.shadowRebuilds || 0) + 1;
+    }
+    // 1) 그림자: 저장해 둔 마을 그림자를 복사하고 사람·뿅망치만 덧그리기
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, staticFbo); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fbo);
+    gl.blitFramebuffer(0, 0, SM, SM, 0, 0, SM, SM, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SM, SM);
+    gl.uniformMatrix4fv(depth.u.uVP, false, shadowVP);
     F.dynamic('shadow');
     gl.disable(gl.POLYGON_OFFSET_FILL);
 
@@ -851,19 +899,21 @@ function createRenderer(gl, opt = {}) {
     gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3fv(u.uCam, cam);
     gl.uniform3fv(u.uSunDir, ENV.sun); gl.uniform3fv(u.uSunCol, ENV.sunCol); gl.uniform3fv(u.uSkyCol, ENV.sky); gl.uniform3fv(u.uGndCol, ENV.gnd);
     gl.uniform3fv(u.uFogCol, ENV.fog); gl.uniform3f(u.uGrade, ENV.exposure, ENV.sat, 0); gl.uniform3fv(u.uHorizon, ENV.horizon); gl.uniform2f(u.uFog, ENV.fogNear, ENV.fogFar);
-    gl.uniformMatrix4fv(u.uShadowVP, false, shadowVP); gl.uniform2f(u.uShadowTexel, 1 / SM, 1 / SM);
+    gl.uniformMatrix4fv(u.uShadowVP, false, shadowVP); gl.uniform2f(u.uShadowTexel, 1 / SM, 1 / SM); gl.uniform1i(u.uPCF, Q.pcf);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex); gl.uniform1i(u.uShadow, 0);
     // 가까운 조명 16개
     const tx = F.target[0], tz = F.target[2];
-    const near = lights.map(l => [l, Math.hypot(l.x - tx, l.z - tz)]).filter(a => a[1] < 34).sort((a, b) => a[1] - b[1]).slice(0, 16);
+    const near = lights.map(l => [l, Math.hypot(l.x - tx, l.z - tz)]).filter(a => a[1] < 34).sort((a, b) => a[1] - b[1]).slice(0, Q.lights);
     const LP = new Float32Array(64), LC = new Float32Array(48);
     near.forEach(([l], i) => { LP.set([l.x, l.y, l.z, l.radius], i * 4); const fade = 1 - smooth(24, 34, Math.hypot(l.x - tx, l.z - tz)); LC.set([l.c[0] * fade, l.c[1] * fade, l.c[2] * fade], i * 3); });
     gl.uniform4fv(u.uLP, LP); gl.uniform3fv(u.uLC, LC); gl.uniform1i(u.uLN, near.length);
     gl.uniformMatrix4fv(u.uModel, false, I4); gl.uniformMatrix3fv(u.uNM, false, I3); gl.uniform4f(u.uColor, 1, 1, 1, 1); gl.uniform1f(u.uGlow, 0); setShake(main, noShake);
     const VP = planes(vp); let cc = 0;
     gl.bindVertexArray(world.va);
-    for (const c of world.chunks) if (sphereIn(VP, c.c, c.r)) { gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_INT, c.off); cc++; }
-    drawGroups(VP, F, main);
+    let mt = 0;
+    for (const c of world.chunks) { if (Q.far && !c.noCast && Math.hypot(c.c[0] - tx, c.c[2] - tz) - c.r > Q.far) continue; if (sphereIn(VP, c.c, c.r)) { gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_INT, c.off); cc++; mt += c.count / 3; } }
+    stats.mainTris = mt;
+    drawGroups(VP, F, main, Q.far ? [tx, tz, Q.far] : null);
     gl.uniform4f(u.uColor, 1, 1, 1, 1);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     F.dynamic('main');
@@ -873,16 +923,19 @@ function createRenderer(gl, opt = {}) {
     gl.uniformMatrix4fv(sprite.u.uVP, false, vp); gl.uniform3fv(sprite.u.uCam, cam); gl.uniform1f(sprite.u.uTime, F.time);
     gl.uniform1f(sprite.u.uScale, gl.drawingBufferHeight * (1 / Math.tan(24 * Math.PI / 180)) * .5);
     gl.uniform3f(sprite.u.uCenter, F.target[0] - fx / fl * 2, 0, F.target[2] - fz / fl * 2);
+    gl.uniform1f(sprite.u.uGK, Q.glowK); gl.uniform1f(sprite.u.uMaxPt, Q.maxPt);
     gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1i(sprite.u.uMode, 0); gl.bindVertexArray(glowVAO); gl.drawArrays(gl.POINTS, 0, glowN);
+    gl.uniform1f(sprite.u.uGK, 1); gl.uniform1f(sprite.u.uMaxPt, 220);
     if (F.extraGlow && F.extraGlow.length) { /* 동적 발광 (쪽지 반짝임 등) */ }
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(sprite.u.uMode, 1); gl.bindVertexArray(snowVAO); gl.drawArrays(gl.POINTS, 0, snowN);
     gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
     gl.useProgram(main.p); pass = 'main';
-    stats.chunks = cc; stats.shadowChunks = sc;
+    stats.chunks = cc; if (sc) stats.shadowChunks = sc;
   }
-  function drawGroups(PL, F, prog) {
+  function drawGroups(PL, F, prog, far) {
     for (const [gid, g] of world.groups) {
       if (F.hidden && F.hidden.has(gid)) continue;
+      if (far && Math.hypot(g.c[0] - far[0], g.c[2] - far[1]) - g.r > far[2]) continue;
       if (!sphereIn(PL, g.c, g.r)) continue;
       const sk = F.shakeOf ? F.shakeOf(gid) : null;
       if (sk) setShake(prog, [sk[0], sk[1], g.baseY, 3]);
@@ -890,7 +943,7 @@ function createRenderer(gl, opt = {}) {
       if (sk) setShake(prog, noShake);
     }
   }
-  return { draw, render, setWorld, ENV, stats, get pass() { return pass; }, get world() { return world; } };
+  return { draw, render, setWorld, ENV, stats, setLite, get lite() { return Q.lite; }, get pass() { return pass; }, get world() { return world; } };
 }
 
 global.VillageGL = {
@@ -950,8 +1003,8 @@ function gH(x, z) {
 }
 
 /* ---------------- 공통 메시 ---------------- */
-const pebbleM = (n = 7) => lathe([[0, 0], [.9, 0], [1, .4], [.7, .92], [0, 1.02]], n);
-const lumpM = (r = 0) => r ? sphereMesh(5, 8) : sphereMesh(5, 10);
+const pebbleM = (n = 6) => lathe([[0, 0], [.95, .1], [.8, .85], [0, 1.02]], n);
+const lumpM = (r = 0) => r ? sphereMesh(4, 7) : sphereMesh(5, 9);
 const cylM = (seg = 14) => lathe([[0, -1], [1, -1], [1, -1], [1, 1], [1, 1], [0, 1]], seg);
 const softCylM = (seg = 14) => lathe([[0, -1], [.85, -1], [1, -.88], [1, .88], [.85, 1], [0, 1]], seg);
 const coneM = (seg = 12) => lathe([[0, 0], [1, 0], [1, 0], [0, 1]], seg);
@@ -967,7 +1020,7 @@ function snowDrift(x, z, s = 1, yaw = rnd() * TAU) {
 /* ---------------- 나무: 둥글고 풍성한 침엽수 ---------------- */
 function firTree(x, z, o = {}) {
   const h = o.h || 4.2, r = o.r || h * .36, T = o.tiers || (h > 5 ? 4 : 3), y0 = o.y ?? gH(x, z), ph = o.phase ?? rnd() * TAU;
-  const lean = o.lean ?? rr(-.04, .04), yaw = rnd() * TAU, segs = o.segs || 15, snowAmt = o.snow ?? rr(.75, 1);
+  const lean = o.lean ?? rr(-.04, .04), yaw = rnd() * TAU, segs = o.segs || 12, snowAmt = o.snow ?? rr(.75, 1);
   const base = o.color || pick([P.fir, P.fir2, P.fir3, P.fir]);
   const trunkH = h * .2;
   emit(lathe([[0, 0], [r * .2, 0], [r * .13, trunkH * .35], [r * .11, trunkH], [0, trunkH]], 8), X([x, y0, z], 1, yaw), P.trunk, { ao: .4, gy: y0 });
@@ -998,8 +1051,8 @@ function farTree(x, z, h) {
   const y0 = gH(x, z), r = h * .36, c = pick([P.fir, P.fir2, P.firDark, P.fir3]), yaw = rnd() * TAU;
   for (let k = 0; k < 3; k++) {
     const R = r * (1 - k * .3), yb = h * (.12 + k * .25), hh = (h - yb) * (k === 2 ? 1 : .6);
-    emit(lathe([[0, hh * .1], [R, hh * .08], [R * .9, hh * .3], [R * .45, hh * .7], [0, hh]], 8), X([x, y0 + yb, z], 1, yaw), (lx, ly) => mixc(shade(c, .72), c, ly / hh), { ao: 0 });
-    emit(lathe([[R * .72, hh * .32], [R * .95, hh * .28], [R * .55, hh * .7], [0, hh + .05]], 8, { mod: (a, row, r_, y) => [r_, row === 1 ? y - Math.max(0, Math.sin(a * 3 + x)) * hh * .1 : y] }), X([x, y0 + yb, z], 1, yaw), snowCol(0), { ao: 0 });
+    emit(lathe([[0, hh * .1], [R, hh * .08], [R * .9, hh * .3], [R * .45, hh * .7], [0, hh]], 7), X([x, y0 + yb, z], 1, yaw), (lx, ly) => mixc(shade(c, .72), c, ly / hh), { ao: 0 });
+    emit(lathe([[R * .72, hh * .32], [R * .95, hh * .28], [R * .55, hh * .7], [0, hh + .05]], 7, { mod: (a, row, r_, y) => [r_, row === 1 ? y - Math.max(0, Math.sin(a * 3 + x)) * hh * .1 : y] }), X([x, y0 + yb, z], 1, yaw), snowCol(0), { ao: 0 });
   }
 }
 /* 둥근 활엽수 (눈 모자를 쓴 뭉게구름형 수관) */
@@ -1693,7 +1746,7 @@ function buildWorld(layout) {
   mark('/* --- 바깥 언덕 숲');
   /* --- 바깥 언덕 숲 (배경) --- */
   srand(9696);
-  for (let k = 0; k < 360; k++) {
+  for (let k = 0; k < 300; k++) {
     const a = rnd() * TAU, r = 46 + Math.pow(rnd(), .8) * 44, x = Math.cos(a) * r, z = Math.sin(a) * r;
     if (!isFree(x, z, 1.4)) continue; block(x, z, 1.1);
     if (rnd() < .86 || r > 70) farTree(x, z, rr(4.2, 7.8)); else roundTree(x, z, { s: rr(.9, 1.3) });
@@ -1713,9 +1766,13 @@ global.VillageArt = { buildWorld, gH, palette: P };
 (()=>{'use strict';
 const $=id=>document.getElementById(id);const canvas=$('world');const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl){$('welcome').textContent='⚠ 이 환경은 3D 가속을 지원하지 않습니다. 크롬/엣지에서 열면 3D 마을을 움직일 수 있어요.';return;}document.documentElement.classList.add('has3d');
 // ───── 렌더러 (village-renderer.js) · 배경 아트 (village-art.js) ─────
-const lowQ=Math.min(innerWidth,innerHeight)<700||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),lowQ=Math.min(innerWidth,innerHeight)<700||isMobile;
+// 저사양 감지: 내장 그래픽·소프트웨어 렌더러·코어 4개 이하 → 가벼운 모드 (사용자가 직접 켜고 끈 값이 있으면 그걸 우선)
+const weakGPU=(()=>{try{const e=gl&&gl.getExtension('WEBGL_debug_renderer_info'),r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';return /Intel|UHD|HD Graphics|Iris|Mali|Adreno|PowerVR|SwiftShader|llvmpipe|Basic Render|Microsoft/i.test(r)}catch{return false}})()||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const liteParam=new URLSearchParams(location.search).get('quality');let litePref=null;try{litePref=localStorage.getItem('manittoLite')}catch{}
+let lite=liteParam==='lite'?true:liteParam==='high'?false:litePref==='1'?true:litePref==='0'?false:(lowQ||weakGPU);
 let R3=null,artErr='';
-try{if(!window.VillageGL||!window.VillageArt)throw Error('village-renderer.js / village-art.js 파일을 불러오지 못했어요 (public 폴더에 함께 올렸는지 확인)');R3=VillageGL.createRenderer(gl,{low:lowQ})}catch(e){artErr=e.message||String(e);console.error(e)}
+try{if(!window.VillageGL||!window.VillageArt)throw Error('village-renderer.js / village-art.js 파일을 불러오지 못했어요 (public 폴더에 함께 올렸는지 확인)');R3=VillageGL.createRenderer(gl,{low:lite})}catch(e){artErr=e.message||String(e);console.error(e)}
 const draw=(...a)=>{if(R3&&!artErr)R3.draw(...a)};
 const id=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
 function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
@@ -1747,14 +1804,14 @@ spots.push({seq:10,kind:'chimney',x:-8.5,z:27.6,gx:-8.12,gz:25,y:5.1},{seq:11,ki
 spots.push({seq:12,kind:'lamp',x:-3.2,z:34,y:3.35});
 LAYOUT.signs.forEach(s=>zoneSigns.push({name:s.name,x:s.x,z:s.z,y:2.35}));
 zoneSigns.push({name:'📮 우체통',x:MAILBOX.x,z:MAILBOX.z,y:2.75},{name:'💬 게시판',x:BOARD.x,z:BOARD.z,y:3.25});
-const player={x:0,z:12,yaw:Math.PI,walking:false};let started=false,opened=false,revealed=false,tokenFromStore=false,token=new URLSearchParams(location.search).get('token')||(()=>{try{const t=localStorage.getItem('manittoToken');if(t)tokenFromStore=true;return t}catch{return null}})(),playerName='체험 참가자',actualMission='포스트잇에 마니또 초상화 그려주기',receiver='?',demoNumber=1,missionRecord=null,missionRecords={},missionSlot=0,commonMissions=['마니또의 캐리커처를 귀엽게 그려주세요!\n12월 안에 포스트잇에 그려서 책상에 붙여주세요! 그림 실력은 상관없음!!','마니또에게 어울리는 노래를 추천해주세요!\n노래 한 곡과 함께 응원 한마디까지!!'];
+const player={x:0,z:12,yaw:Math.PI,walking:false};let started=false,opened=false,revealed=false,tokenFromStore=false,token=new URLSearchParams(location.search).get('token')||(()=>{try{const t=localStorage.getItem('manittoToken');if(t)tokenFromStore=true;return t}catch{return null}})(),playerName='체험 참가자',actualMission='미션을 불러오는 중…',receiver='?',demoNumber=1,missionRecord=null,missionRecords={},missionSlot=0,commonMissions=['마니또의 캐리커처를 귀엽게 그려주세요!\n12월 안에 포스트잇에 그려서 책상에 붙여주세요! 그림 실력은 상관없음!!','마니또에게 어울리는 노래를 추천해주세요!\n노래 한 곡과 함께 응원 한마디까지!!'];
 let keys=new Set(),joy={x:0,y:0},last=0,clock=0,cam=[12,14,21],target=[0,1,4],readyToOpen=false,showToastTimeout;
-const demoMissions=['포스트잇에 마니또 초상화 그려주기','마니또에게 익명 응원 메시지 전달하기','마니또에게 어울리는 노래 추천하기','마니또에게 따뜻한 칭찬 메모 남기기','마니또가 좋아하는 간식 취향 알아보기','마니또를 위한 연말 응원 카드 쓰기'];
+const demoMissions=["마니또의 New 별명을 지어주세요!\n12월 31일, 마니또의 새로운 별명 기회가\n 윤#님 동의하에!!","마니또와 산책 & 커피 한 잔 해주세요!\n가볍게 걷기만 해도, 커피 한 잔만 해도\n 모두 인정!!","마니또와의 공통점을 찾아주세요!\n대화 속에 숨어 있는 우리만의 공통점\n 친해질 절호의 기회!!","마니또와 친해지기 챌린지를 해주세요!\n간단한 것도 좋아요, 둘만의 챌린지\n 렛츠고!!","마니또의 칭찬 포인트를 찾아주세요!\n칭찬 1가지를 익명 쪽지에 담아서\n 몰래 전달!!","마니또 이름으로 3행시를 지어서 전달 해주세요!\n이름 세 글자에 담는 진심 한 줄\n 센스 발휘!!","마니또와의 공통점을 알아내주세요!\n취미, 음식, 고향 뭐든지 하나만\n 찾으면 성공!!","마니또의 최애 간식을 알아내서 선물해주세요!\n자연스러운 대화 속에서 슬쩍\n 알아내기만 해도 성공!!","마니또와 탕비실 수다를 떨어주세요!\n커피 타는 3분 동안의 짧은 대화\n 짧아도 OK!!","마니또의 MBTI를 알아내주세요!\n대놓고 묻기 말고 자연스럽게\n 추리력 발휘!!","마니또의 혈액형을 알아내주세요!\n티 나지 않게, 대화 속에서 슬쩍\n 들키면 안 돼요!!","마니또의 고향을 알아내주세요!\n고향 이야기로 시작하는 스몰토크\n 대화의 물꼬 트기!!","마니또 자리에 간식을 몰래 두고 와주세요!\n자리 비운 틈을 노려 조용히\n 들키지 않게!!","마니또에게 맛집을 추천받아주세요!\n추천받은 맛집은 캡처해서 인증\n 다음 점심 메뉴 확정!!","마니또와 코인노래방에 가주세요!\n한 곡이라도 같이 부르면\n 미션 성공!!","고생한 마니또와 고민상담!\n요즘 힘들었던 점을 살짝 물어보고\n 따뜻한 위로 한마디!!","마니또의 이상형을 알아내주세요!\n연예인·유명인 중에서 딱 한 명\n 의외의 대답 기대!!","마니또의 크리스마스를 알아내주세요!\n12월 25일, 마니또는 어디서 무엇을?\n 자연스럽게 근황 토크!!"];
 // Demo 1-70 random permutation in one cycle, same assign-each-once guarantee as server.
 const demoOrder=Array.from({length:70},(_,i)=>i+1);let demoSeed=20261224;
 for(let i=69;i>0;i--){demoSeed=(demoSeed*1664525+1013904223)>>>0;let j=demoSeed%(i+1);[demoOrder[i],demoOrder[j]]=[demoOrder[j],demoOrder[i]]}
 const demoMatches=new Map(demoOrder.map((n,i)=>[n,demoOrder[(i+1)%70]]));
-const numberSelect=$('demoNumber');for(let i=1;i<=70;i++){const op=document.createElement('option');op.value=String(i);op.textContent=i+'번 참가자';numberSelect.appendChild(op)}
+const numberSelect=$('demoNumber');for(let i=1;i<=78;i++){const op=document.createElement('option');op.value=String(i);op.textContent=i+'번 참가자';numberSelect.appendChild(op)}
 function demoStatus(slot=missionSlot){try{return JSON.parse(localStorage.getItem('cozyManittoDemoMission'+demoNumber+'_'+slot)||'null')}catch{return null}}
 function setDemoStatus(r){missionRecords[missionSlot]=r;try{localStorage.setItem('cozyManittoDemoMission'+demoNumber+'_'+missionSlot,JSON.stringify(r))}catch{}}
 function useNumber(){demoNumber=Number(numberSelect.value);playerName=demoNumber+'번';actualMission=demoMissions[(demoNumber-1)%demoMissions.length];receiver=demoMatches.get(demoNumber)+'번';missionRecords={0:demoStatus(0),1:demoStatus(1),2:demoStatus(2)};$('welcome').textContent=playerName+' 체험 모드 · 실제 운영 전용 링크와는 달라요';$('missionTask').textContent=actualMission;refreshMissionStatus()}
@@ -1763,10 +1820,11 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clea
 function inRange(){return Math.hypot(player.x,player.z)<3.3}
 function updateUI(){let d=Math.hypot(player.x,player.z);$('proBar').style.width=`${Math.min(100,Math.max(0,(1-d/13)*100))}%`;$('distanceLabel').textContent=d<3.3?'✨ 선물 상자에 도착했어요':'선물 상자까지 '+Math.ceil(d)+'m';$('openGift').classList.toggle('visible',started&&inRange()&&!opened);$('chestLabel').classList.toggle('show',started&&d<9&&!opened);$('mobileOpen').style.opacity='1';if(started&&clock-nearT>.2){nearT=clock;const zn=zoneName();if(zn!==lastZone){lastZone=zn;$('zonePill').textContent='📍 '+zn}const h=nearHint();const nh=$('nearHint');if(nh.textContent!==h){nh.textContent=h;nh.classList.toggle('show',!!h)}}}
 function move(dt){let vx=0,vz=0;if(keys.has('w')||keys.has('arrowup'))vz--;if(keys.has('s')||keys.has('arrowdown'))vz++;if(keys.has('a')||keys.has('arrowleft'))vx--;if(keys.has('d')||keys.has('arrowright'))vx++;vx+=joy.x;vz+=joy.y;const v=Math.hypot(vx,vz),want=started&&!anyModal()&&v>.04;if(want){vx/=v;vz/=v}else{vx=0;vz=0}
-  const speed=6.4,onIce=Math.hypot(player.x-LAKE.x,player.z-LAKE.z)<LAKE.r-.3,k=onIce?Math.min(1,dt*1.3):1;player.vx=(player.vx||0)+(vx*speed-(player.vx||0))*k;player.vz=(player.vz||0)+(vz*speed-(player.vz||0))*k;const sp=Math.hypot(player.vx,player.vz);player.walking=started&&sp>.25;
+  const dzy=hitState(player);if(dzy&&dzy.t>.2&&want){const a=Math.sin(clock*6)*.8*dzy.fade,c=Math.cos(a),sn=Math.sin(a);[vx,vz]=[vx*c+vz*sn,-vx*sn+vz*c]}
+  const speed=dzy&&dzy.t<1.5?2.8:6.4,onIce=Math.hypot(player.x-LAKE.x,player.z-LAKE.z)<LAKE.r-.3,k=onIce?Math.min(1,dt*1.3):1;player.vx=(player.vx||0)+(vx*speed-(player.vx||0))*k;player.vz=(player.vz||0)+(vz*speed-(player.vz||0))*k;const sp=Math.hypot(player.vx,player.vz);player.walking=started&&sp>.25;
   if(started&&sp>.01){let nx=player.x+player.vx*dt,nz=player.z+player.vz*dt;const rr=Math.hypot(nx,nz);if(rr>WORLD_R){nx*=WORLD_R/rr;nz*=WORLD_R/rr}if(Math.hypot(nx,nz)>=1.1){player.x=nx;player.z=nz}else{player.vx=0;player.vz=0}if(want)player.yaw=Math.atan2(vx,vz);else if(sp>.4)player.yaw=Math.atan2(player.vx,player.vz)}
   if(!started)player.yaw=Math.PI;if(onIce&&sp>2&&!iceToastShown){iceToastShown=true;toast('❄️ 얼음 호수! 미끄러워요~ 얼음 구멍도 살펴보세요')}updateUI()}
-function avatar(){let x=player.x,z=player.z,bob=player.walking?Math.sin(clock*12)*.066:Math.sin(clock*2)*.025,r=player.yaw;function part(type,offset,scale,col){let dx=offset[0]*Math.cos(r)+offset[2]*Math.sin(r),dz=-offset[0]*Math.sin(r)+offset[2]*Math.cos(r);draw(type,[x+dx,offset[1]+bob,z+dz],scale,col,r)}
+function avatar(){let x=player.x,z=player.z,bob=player.walking?Math.sin(clock*12)*.066:Math.sin(clock*2)*.025,r=player.yaw;const hs=hitState(player);if(hs)r+=hs.yaw;function part(type,offset,scale,col){let ox=offset[0],oy=offset[1],sc=scale;if(hs){ox+=hs.lean*oy*.3;oy*=hs.sq;sc=[scale[0]*hs.wide,scale[1]*hs.sq,scale[2]*hs.wide]}let dx=ox*Math.cos(r)+offset[2]*Math.sin(r),dz=-ox*Math.sin(r)+offset[2]*Math.cos(r);draw(type,[x+dx,oy+bob,z+dz],sc,col,r)}
 part('sphere',[0,.08,0],[.45,.07,.36],'#c6dcbd');part('sphere',[0,.92,0],[.49,.62,.37],'#bf6455');part('sphere',[0,1.33,.23],[.42,.15,.32],'#fff7e5');part('sphere',[0,1.78,0],[.61,.60,.56],'#f5d9b6');part('sphere',[0,2.18,-.13],[.61,.36,.57],'#8c6d58');part('sphere',[0,2.39,-.18],[.47,.26,.43],'#bb4b47');part('sphere',[0,2.62,-.17],[.19,.19,.19],colors.white);part('sphere',[-.22,1.79,.54],[.055,.075,.045],'#453c43');part('sphere',[.22,1.79,.54],[.055,.075,.045],'#453c43');part('sphere',[-.38,1.62,.44],[.16,.09,.06],'#f8a5a6');part('sphere',[.38,1.62,.44],[.16,.09,.06],'#f8a5a6');part('sphere',[0,1.57,.56],[.085,.05,.045],'#eeb0a2');let swing=player.walking?Math.sin(clock*12)*.19:0;part('sphere',[-.57,.94,-swing],[.20,.36,.21],'#bf6455');part('sphere',[.57,.94,swing],[.20,.36,.21],'#bf6455');part('sphere',[-.22,.34,swing],[.21,.36,.22],'#7e776d');part('sphere',[.22,.34,-swing],[.21,.36,.22],'#7e776d')}
 
 
@@ -1792,9 +1850,9 @@ function positionLabel(vp,width,height,id,name,x,y,z,self=false){const out=[0,0,
   el.style.display='block';el.style.left=((sx*.5+.5)*width)+'px';el.style.top=((-sy*.5+.5)*height)+'px';
 }
 const remotePalette=['#c96956','#d89978','#739e83','#a47c72','#bc735f','#8bb89a','#dba27e','#b85c56','#ad8f71','#6e9986'];
-function drawOtherAvatar(p){let x=p.x,z=p.z,r=p.yaw;if(Math.hypot(x-player.x,z-player.z)>25)return;let bob=p.moving?Math.sin(clock*12+(Number(p.id.replace(/\D/g,''))||1))*.075:Math.sin(clock*2+p.x)*.024;
+function drawOtherAvatar(p){let x=p.x,z=p.z,r=p.yaw;const hs=hitState(p);if(hs)r+=hs.yaw;if(Math.hypot(x-player.x,z-player.z)>25)return;let bob=p.moving?Math.sin(clock*12+(Number(p.id.replace(/\D/g,''))||1))*.075:Math.sin(clock*2+p.x)*.024;
   let n=Number(p.id.replace(/\D/g,''))||0,col=remotePalette[n%remotePalette.length];
-  function part(type,offset,scale,color){let dx=offset[0]*Math.cos(r)+offset[2]*Math.sin(r),dz=-offset[0]*Math.sin(r)+offset[2]*Math.cos(r);draw(type,[x+dx,offset[1]+bob,z+dz],scale,color,r)}
+  function part(type,offset,scale,color){let ox=offset[0],oy=offset[1],sc=scale;if(hs){ox+=hs.lean*oy*.3;oy*=hs.sq;sc=[scale[0]*hs.wide,scale[1]*hs.sq,scale[2]*hs.wide]}let dx=ox*Math.cos(r)+offset[2]*Math.sin(r),dz=-ox*Math.sin(r)+offset[2]*Math.cos(r);draw(type,[x+dx,oy+bob,z+dz],sc,color,r)}
   if(Math.hypot(x-player.x,z-player.z)>13||detailBudget--<=0){part('sphere',[0,.98,0],[.48,.66,.39],col);part('sphere',[0,1.78,0],[.59,.60,.54],'#f6d7b8');part('sphere',[0,2.32,-.10],[.46,.23,.42],'#bc6556');part('sphere',[0,2.51,-.13],[.19,.18,.19],colors.white);return;}
   part('sphere',[0,.08,0],[.48,.08,.37],'#c1d9b6');
   part('sphere',[0,.96,0],[.48,.60,.38],col);
@@ -1823,14 +1881,15 @@ function renderNameTags(vp,width,height){const keep=new Set();
 // 실시간 마을: WebSocket 대신 Supabase 함수(village_sync)를 2.5초마다 호출 (무료 한도 안에서 동작)
 const SYNC_MS=2500;let villageCfg=null,myPid='',syncTimer=null,syncBusy=false,lastSyncPos=null;
 function connectWorld(){if(!started)return;
-  clearTimeout(syncTimer);worldConnected=false;otherPlayers.clear();clearDisconnected(new Set());
+  clearTimeout(syncTimer);worldConnected=false;otherPlayers.clear();clearDisconnected(new Set());firstSync=true;
   if(!token){displayConnection('👥 단독 체험 모드 · 실제 행사는 개인 링크로');return;}
   if(!villageCfg||!villageCfg.url||!villageCfg.key||!myPid){displayConnection('📡 마을 동기화 설정이 없어요');return;}
   worldId=myPid;const n=Number(myPid.replace(/[^\d]/g,''))||1,angle=(n*2.399963229728653)%(2*Math.PI),radius=8+(n%7)*0.7;
   player.x=Math.cos(angle)*radius;player.z=Math.sin(angle)*radius;player.yaw=Math.PI;cam=[player.x+11,13,player.z+15];target=[player.x,1,player.z];
   displayConnection('📡 마을에 연결 중...');syncWorld();
 }
-let syncFn='village_sync_v2',lastEventId=-1;
+let syncFn='village_sync_v2',lastEventId=-1,firstSync=true;const seenAt=new Map();
+function joinFeed(text){const box=$('joinFeed');if(!box)return;const el=document.createElement('div');el.className='jf';el.textContent=text;box.appendChild(el);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>el.classList.add('out'),4200);setTimeout(()=>el.remove(),4800)}
 async function syncWorld(){clearTimeout(syncTimer);if(!started||!token||!villageCfg)return;
   if(document.hidden){syncTimer=setTimeout(syncWorld,SYNC_MS);return;}
   if(syncBusy)return;syncBusy=true;
@@ -1842,9 +1901,10 @@ async function syncWorld(){clearTimeout(syncTimer);if(!started||!token||!village
   try{const r=await fetch(villageCfg.url.replace(/\/$/,'')+'/rest/v1/rpc/'+syncFn,{method:'POST',headers,cache:'no-store',body:JSON.stringify(payload)});
     if(r.status===404&&syncFn==='village_sync_v2'){syncFn='village_sync';throw Error('v2 없음')}
     if(!r.ok)throw Error('HTTP '+r.status);const m=await r.json();const list=Array.isArray(m.p)?m.p:[];
-    worldConnected=true;worldOnline=Math.max(1,list.length);const active=new Set();
+    worldConnected=true;worldOnline=Math.max(1,list.length);const active=new Set(),joined=[],nowT=Date.now();
     for(const [id,name,x,z,yaw,moving] of list){if(id===worldId)continue;active.add(id);let p=otherPlayers.get(id);
-      if(!p){p={id,name,x,z,yaw,tx:x,tz:z,tyaw:yaw,moving};otherPlayers.set(id,p)}else{p.name=name;p.tx=x;p.tz=z;p.tyaw=yaw;p.moving=moving}}
+      if(!p){p={id,name,x,z,yaw,tx:x,tz:z,tyaw:yaw,moving};otherPlayers.set(id,p);if(firstSync||nowT-(seenAt.get(id)||-1e12)>60000)joined.push(name)}else{p.name=name;p.tx=x;p.tz=z;p.tyaw=yaw;p.moving=moving}seenAt.set(id,nowT)}
+    if(firstSync){firstSync=false;if(joined.length)joinFeed('👥 지금 마을에 '+joined.slice(0,5).join(', ')+'님'+(joined.length>5?' 외 '+(joined.length-5)+'명':'')+'이 있어요')}else for(const nm of joined)joinFeed('👋 '+nm+'님이 마을에 들어왔어요!');
     for(const id of otherPlayers.keys())if(!active.has(id))otherPlayers.delete(id);
     if(Array.isArray(m.e)&&lastEventId>=0)handleEvents(m.e);if(typeof m.last==='number')lastEventId=m.last;
     if(typeof m.u==='number'){if(m.u>unread)toast('📬 새 편지가 도착했어요! 위쪽 우체통 버튼을 눌러보세요');unread=m.u;updateMailPill()}
@@ -1869,22 +1929,56 @@ function visible(x,z,pad){const vx=x-target[0],vz=z-target[2];let dx=target[0]-c
 // 배경은 렌더러가 그리고, 여기서는 움직이는 효과(눈 뿌리기·뿅망치·눈덩이)와 쪽지 반짝임만 그립니다.
 function updateFx(dt){for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;
   if(f.k==='ball'&&!f.hit&&f.t>=f.dur){f.hit=true;const tp=ballTarget(f);snowBurst(tp[0],tp[1],14,.15);if(f.onHit)f.onHit()}
-  if((f.k==='snow'&&f.t>1.3)||(f.k==='bonk'&&f.t>1)||(f.k==='ball'&&f.t>f.dur+.05))fx.splice(i,1)}}
+  if(f.k==='bonk'&&!f.hit&&f.t>=.3){f.hit=true;bonkImpact(f)}
+  if((f.k==='snow'&&f.t>1.3)||(f.k==='bonk'&&f.t>.85)||(f.k==='stars'&&f.t>.6)||(f.k==='ball'&&f.t>f.dur+.05))fx.splice(i,1)}}
 function ballTarget(f){const tp=f.to==='self'?player:(f.to?otherPlayers.get(f.to):null);return tp?[tp.x,tp.z]:[f.x1,f.z1]}
 function drawGlints(){const tx=target[0],tz=target[2];
   for(const s of spots){if(foundNotes.has(s.seq)||(s.gid&&hiddenGroups.has(s.gid)))continue;if(Math.abs(s.x-tx)+Math.abs(s.z-tz)>40)continue;const tw=Math.sin(clock*2.1+s.seq*1.7);if(tw<.8)continue;const k=(tw-.8)/.2,r=.03+.11*k;draw('sphere',[s.gx??s.x,s.y+Math.sin(clock*3+s.seq)*.1,s.gz??s.z],[r,r,r],'#fff6c0',0,1,1)}}
 function drawFx(){for(const f of fx){
     if(f.k==='snow'){for(const p of f.parts){const r=p.s*f.t,y=.7+p.u*f.t-3.2*f.t*f.t;if(y<-.2)continue;draw('sphere',[f.x+Math.cos(p.a)*r,y,f.z+Math.sin(p.a)*r],[.11,.11,.11],'#ffffff',0,.95,1)}}
     else if(f.k==='ball'){if(f.t>=f.dur)continue;const k=f.t/f.dur,tp=ballTarget(f),x=f.x0+(tp[0]-f.x0)*k,z=f.z0+(tp[1]-f.z0)*k,y=1.7+(1.1-1.7)*k+Math.sin(k*Math.PI)*f.arc;draw('sphere',[x,y,z],[.24,.24,.24],'#fbfcff',0,1,.35);draw('sphere',[x-.12,y+.1,z+.08],[.09,.09,.09],'#ffffff',0,1,1)}
-    else if(f.k==='bonk'){const tp=f.to==='self'?player:(f.to?otherPlayers.get(f.to):null),x=tp?tp.x:f.x,z=tp?tp.z:f.z,down=Math.min(1,f.t/.22),hy=4.5-down*1.25;
-      if(f.t<.5){draw('cylinder',[x+.6,hy+.2,z],[.07,.6,.07],'#8a5a3a');draw('cube',[x+.6,hy+.85,z],[.8,.48,.48],'#e25b5b');draw('cube',[x+.6,hy+.85,z],[.84,.14,.5],'#ffd76a')}
-      if(f.t>.2){const tt=f.t-.2;for(let j=0;j<7;j++){const a=j/7*6.283+tt*3,r=.45+tt*1.6;draw('sphere',[x+Math.cos(a)*r,3.0+tt*.6,z+Math.sin(a)*r],[.13,.13,.13],j%2?'#ffe066':'#fff6c8',0,1,1)}}}}}
+    else if(f.k==='bonk')drawHammer(f);
+    else if(f.k==='stars'){const k=f.t/.6;for(let j=0;j<9;j++){const a=j/9*6.283+f.t*2,r=.3+k*1.5;draw('sphere',[f.x+Math.cos(a)*r,2.7+k*.9-k*k*.9,f.z+Math.sin(a)*r],[.13*(1-k*.6),.13*(1-k*.6),.13*(1-k*.6)],j%3?'#ffe066':'#ffffff',0,1,1)}}}}
+
+// ───── 뿅망치: 공격자가 상대를 향해 휘둘러 머리를 '뿅!' ─────
+const BH={red:'#ff4d57',redD:'#e23a45',yel:'#ffd23f',white:'#fff6e0'};
+function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
+function hammerPose(f){const att=f.from==='self'?player:(f.from?otherPlayers.get(f.from):null),tp=f.to==='self'?player:(f.to?otherPlayers.get(f.to):null);
+  const tx=tp?tp.x:f.x,tz=tp?tp.z:f.z,ax=att?att.x:f.ax,az=att?att.z:f.az;let dx=tx-ax,dz=tz-az,d=Math.hypot(dx,dz);if(d<.05){dx=0;dz=1;d=.05}
+  const ay=Math.atan2(dx,dz),px=ax+dx/d*.3+Math.cos(ay)*.5,pz=az+dz/d*.3-Math.sin(ay)*.5,py=1.25;
+  const hx=tx-px,hz=tz-pz,hd=Math.max(.3,Math.hypot(hx,hz)),yaw=Math.atan2(hx,hz),topY=tp?2.98:1.05,hitP=Math.atan2(hd,topY-py),L=Math.min(3.8,Math.max(1.15,Math.hypot(hd,topY-py)));
+  const T=f.t;let p,s=1;
+  if(T<.16){p=.25-1.1*ease(T/.16);s=Math.min(1,T/.07)}
+  else if(T<.3){const k=(T-.16)/.14;p=-.85+(hitP+.85)*k*k}
+  else if(T<.52){const k=(T-.3)/.22;p=hitP-.42*Math.sin(k*Math.PI)*(1-k*.4)}
+  else{const k=Math.min(1,(T-.52)/.33);p=hitP-.25*k;s=1-ease(k)}
+  return {px,py,pz,yaw,p,L,s,tx,tz,tp}}
+function hm(P,lx,ly,lz){const cy=Math.cos(P.yaw),sy=Math.sin(P.yaw),cp=Math.cos(P.p),sp=Math.sin(P.p),Y=cp*ly-sp*lz,Z=sp*ly+cp*lz;return [P.px+cy*lx+sy*Z,P.py+Y,P.pz-sy*lx+cy*Z]}
+function drawHammer(f){const P=hammerPose(f),s=P.s;if(s<=.02)return;const L=P.L,hr=.36*s,hl=L-hr;
+  draw('cylinder',hm(P,0,hl/2,0),[.065*s,hl/2,.065*s],BH.yel,[P.yaw,P.p]);
+  draw('cylinder',hm(P,0,.18*s,0),[.085*s,.2*s,.085*s],BH.redD,[P.yaw,P.p]);
+  const head=[P.yaw,P.p+Math.PI/2];
+  draw('cylinder',hm(P,0,L,0),[hr,.34*s,hr],BH.red,head);
+  for(const o of [-.2,0,.2])draw('cylinder',hm(P,0,L,o*s),[hr*1.07,.03*s,hr*1.07],BH.white,head);
+  for(const o of [-.39,.39])draw('cylinder',hm(P,0,L,o*s),[hr*.92,.07*s,hr*.92],BH.yel,head)}
+function bonkImpact(f){const P=hammerPose(f);popText('뿅!',P.tx,P.tp?3.3:1.4,P.tz);fx.push({k:'stars',x:P.tx,z:P.tz,t:0});
+  if(f.to==='self'){player.hitAt=clock;camShake=.45;toast('💫 '+(f.fromName||'누군가')+'님의 뿅망치에 맞았어요! 헤롱헤롱~')}
+  else if(f.to){const t=otherPlayers.get(f.to);if(t)t.hitAt=clock}}
+// 맞은 사람: 순간 찌그러짐 → 1.4초 동안 비틀비틀 + 머리 위 별
+function hitState(e){if(!e||e.hitAt==null)return null;const t=clock-e.hitAt;if(t<0||t>1.75)return null;const sq=t<.26?1-.26*Math.sin(t/.26*Math.PI):1,fade=t<.26?0:Math.max(0,1-(t-.26)/1.5);return {t,sq,wide:1+(1-sq)*.75,lean:Math.sin(t*12)*.2*fade,yaw:Math.sin(t*8)*.45*fade,fade}}
+function drawDizzy(){for(const e of [player,...otherPlayers.values()]){const h=hitState(e);if(!h||h.t<.22)continue;if(e!==player&&Math.hypot(e.x-player.x,e.z-player.z)>25)continue;
+  for(let j=0;j<4;j++){const a=clock*6.5+j*1.571,r=.72;const x=e.x+Math.cos(a)*r,z=e.z+Math.sin(a)*r,y=3.05+Math.sin(clock*9+j)*.08,sz=.19*Math.min(1,h.fade*2+.3);draw('sphere',[x,y,z],[sz,sz*.55,sz],'#ffd84a',0,1,1);draw('sphere',[x,y,z],[sz*.55,sz,sz*.55],'#ffd84a',0,1,1);draw('sphere',[x,y+.01,z],[sz*.4,sz*.4,sz*.4],'#ffffff',0,1,1)}}}
+// 화면 위 '뿅!' 글자
+const pops=[];function popText(text,x,y,z){const el=document.createElement('div');el.className='pop';el.textContent=text;$('popLayer').appendChild(el);pops.push({el,x,y,z,t0:clock})}
+function updatePops(vp,width,height){for(let i=pops.length-1;i>=0;i--){const p=pops[i],age=clock-p.t0;if(age>.9){p.el.remove();pops.splice(i,1);continue}
+  const v=[p.x,p.y+age*.8,p.z,1],o=[0,0,0,0];for(let r=0;r<4;r++)for(let c=0;c<4;c++)o[r]+=vp[c*4+r]*v[c];if(o[3]<=.05){p.el.style.display='none';continue}
+  const sx=(o[0]/o[3]*.5+.5)*width,sy=(1-(o[1]/o[3]*.5+.5))*height,sc=age<.12?.4+age/.12*.9:1.3-Math.min(.3,(age-.12));p.el.style.display='block';p.el.style.opacity=String(age<.6?1:1-(age-.6)/.3);p.el.style.transform=`translate(${sx}px,${sy}px) translate(-50%,-50%) scale(${sc}) rotate(${-8+Math.sin(age*20)*4}deg)`}}
 // 눈덩이: (x0,z0)에서 to(참가자 id · 'self' · '')를 향해 포물선으로 날아감
 function launchBall(x0,z0,to,x1,z1,onHit){const d=Math.hypot(x1-x0,z1-z0);fx.push({k:'ball',x0,z0,to,x1,z1,t:0,dur:Math.max(.35,Math.min(.9,d/11)),arc:Math.min(2.2,.8+d*.12),onHit})}
 function shakeTree(t){shaking.set(t.gid,clock);snowBurst(t.x,t.z,10,.25)}
 function interact(){if(inRange()){openGift();return}
-  if(dist(MAILBOX)<2.7){openPost('write');return}
-  if(dist(BOARD)<2.9){openPost('board');return}
+  if(dist(MAILBOX)<2.7){openPost('write','post');return}
+  if(dist(BOARD)<2.9){openPost('board','board');return}
   const s=nearestOf(spots.filter(s=>s.kind!=='snow'),2.9);
   if(s){doSpot(s);return}
   if(nearestOf(spots.filter(s=>s.kind==='snow'&&!hiddenGroups.has(s.gid)),3.4)){toast('❄️ 눈더미가 수상해요… 눈을 뿌려보세요! [Space]');return}
@@ -1902,20 +1996,23 @@ function throwSnow(){if(clock-lastSnow<1)return;lastSnow=clock;snowBurst(player.
   const pile=nearestOf(spots.filter(s=>s.kind==='snow'&&!hiddenGroups.has(s.gid)),3.6);
   if(pile){hiddenGroups.add(pile.gid);snowBurst(pile.x,pile.z,26);setTimeout(()=>findNote(pile.seq,'❄️ 눈이 걷히자 쪽지가 나타났어요!'),500)}}
 function bonk(){if(clock-lastBonk<2.5){toast('🔨 뿅망치 충전 중…');return}lastBonk=clock;let best=null,bd=3.2;for(const p of otherPlayers.values()){const d=dist(p);if(d<bd){bd=d;best=p}}
-  if(best){fx.push({k:'bonk',to:best.id,x:best.x,z:best.z,t:0});queueEvent('bonk',best.id);toast('🔨 '+best.name+'님에게 뿅!')}
-  else{fx.push({k:'bonk',to:'',x:player.x+Math.sin(player.yaw)*1.3,z:player.z+Math.cos(player.yaw)*1.3,t:0});toast('🔨 허공에 뿅! 가까이 있는 사람에게 써보세요')}}
+  if(best){player.yaw=Math.atan2(best.x-player.x,best.z-player.z);fx.push({k:'bonk',from:'self',to:best.id,x:best.x,z:best.z,ax:player.x,az:player.z,t:0,name:best.name});queueEvent('bonk',best.id);toast('🔨 '+best.name+'님에게 뿅!')}
+  else{fx.push({k:'bonk',from:'self',to:'',x:player.x+Math.sin(player.yaw)*1.7,z:player.z+Math.cos(player.yaw)*1.7,ax:player.x,az:player.z,t:0});toast('🔨 허공에 뿅! 가까이 있는 사람에게 써보세요')}}
 function queueEvent(kind,target){if(!token||!villageCfg)return;pendingEvent={kind,target};if(!syncBusy)syncWorld()}
 function handleEvents(list){for(const [id,kind,from,to,x,z,fromName] of list){if(from===worldId)continue;
   if(kind==='snow'){if(Math.hypot(x-player.x,z-player.z)>=34)continue;snowBurst(x,z,8);
     if(to===worldId)launchBall(x,z,'self',player.x,player.z,()=>{camShake=.35;toast('❄️ '+fromName+'님의 눈덩이에 맞았어요!')});
     else if(to&&otherPlayers.has(to)){const t=otherPlayers.get(to);launchBall(x,z,to,t.x,t.z,null)}
     else{const fp=otherPlayers.get(from),yw=fp?fp.yaw:0;launchBall(x,z,'',x+Math.sin(yw)*6.5,z+Math.cos(yw)*6.5,null)}}
-  else if(kind==='bonk'){if(to===worldId){fx.push({k:'bonk',to:'self',x:player.x,z:player.z,t:0});camShake=.45;toast('💥 '+fromName+'님의 뿅망치에 맞았어요!')}else fx.push({k:'bonk',to,x,z,t:0})}}}
+  else if(kind==='bonk'){if(Math.hypot(x-player.x,z-player.z)>40)continue;const fp=otherPlayers.get(from),tg=to===worldId?player:(to?otherPlayers.get(to):null);
+    if(fp&&tg){fp.yaw=fp.tyaw=Math.atan2(tg.x-fp.x,tg.z-fp.z)}
+    fx.push({k:'bonk',from,to:to===worldId?'self':to,x:tg?tg.x:x+1.4,z:tg?tg.z:z,ax:x,az:z,t:0,fromName})}}}
 // 쪽지
 function updateNotePill(){$('notesPill').textContent='📜 '+foundNotes.size+'/'+noteTotal}
 async function loadNotes(){if(!token)return;try{const r=await fetch('/api/notes?token='+encodeURIComponent(token),{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error);noteTotal=d.total||12;for(const n of d.found||[]){foundNotes.add(n.seq);noteCache.set(n.seq,n)}for(const s of spots)if(s.gid&&foundNotes.has(s.seq))hiddenGroups.add(s.gid);updateNotePill()}catch(e){}}
+const DEMO_NOTES=[["🌲 숲속의 쪽지", "누군가 당신을 몰래 지켜보고 있을지도 몰라요! 👀 주변을 잘 살펴보세요. 혹시 오늘따라 친절한 사람이 있지 않나요?"], ["🌲 윤D 다람쥐의 메모", "쉿! 도토리 숨기는 중입니다. 이건 저의 비상식량이에요. 아무에게도 알려주지 마세요! 🐿️🤫"], ["🌲 나무 밑 비밀", "나무에게 소원을 빌면 이루어진대요. 당신의 마니또도 지금 당신을 위해 작은 소원을 빌고 있을지도? 🌳"], ["🌲 숲지기의 TMI", "선물을 주는 사람보다 받는 사람이 더 설렌다는 소문이 있어요. 물론 주는 사람도 엄청 설렌대요! 🎁"], ["⛄ 눈 속의 편지", "눈사람이 웃고 있는 이유? 누군가에게 깜짝 선물을 받았대요! 역시 겨울엔 선물이 최고죠. ⛄"], ["⛄ 눈밭의 비밀", "눈싸움은 몰래 시작해야 제맛! 마니또에게도 깜짝 선물로 기습 공격을 해보세요. 🤫"], ["⛄ 꽁꽁 언 메모", "올해 가장 잘한 일 중 하나는 누군가의 하루를 조금 더 따뜻하게 만들어 준 일이 아닐까요? ❤️"], ["⛄ 눈사람의 고백", "사실 저도 마니또가 있어요! 누군지는 모르지만 매일 누군가 절 생각해 준다니 기분이 좋네요. 🥰"], ["❄️ 얼음 구멍 속 쪽지", "꽁꽁 언 얼음도 따뜻한 마음 앞에서는 녹는 법! 오늘 누군가에게 따뜻한 말 한마디 건네보세요. 🐟"], ["🏠 굴뚝의 비밀", "산타는 선물을 들키지 않으려고 굴뚝으로 들어간대요. 여러분도 마니또에게 들키지 않게 조심! 🎅"], ["🏠 산타의 휴가", "산타가 알려준 비밀! 선물은 가격보다 준비한 사람의 마음이 더 중요하대요. 🎁"], ["💡 가로등 아래 쪽지", "혹시 당신도 누군가의 산타인가요? 정체는 끝까지 비밀로! 남은 시간도 즐거운 마니또 되세요. 🎄"]];
 async function findNote(seq,intro){
-  if(!token){const isNew=!foundNotes.has(seq);foundNotes.add(seq);updateNotePill();showNote({seq,title:'📜 숨겨진 쪽지 #'+seq,body:'체험 모드예요. 실제 행사에서는 운영자가 숨겨둔 TMI·감동글이 여기에 나타나요!'},intro,isNew);return}
+  if(!token){const isNew=!foundNotes.has(seq);foundNotes.add(seq);updateNotePill();const dn=DEMO_NOTES[seq-1]||['📜 숨겨진 쪽지 #'+seq,'산타마을의 작은 비밀을 찾았어요!'];showNote({seq,title:dn[0],body:dn[1]},intro,isNew);return}
   if(noteCache.has(seq)){showNote(noteCache.get(seq),'📜 이미 찾은 쪽지예요. 다시 읽어볼까요?',false);return}
   try{const r=await fetch('/api/notes?token='+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seq}),cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'오류');foundNotes.add(seq);noteCache.set(seq,d.note);noteTotal=d.total||noteTotal;updateNotePill();showNote(d.note,intro,d.isNew)}catch(e){toast('쪽지를 펼치지 못했어요: '+e.message)}}
 function showNote(n,intro,isNew){$('noteIntro').textContent=intro;$('noteTitle').textContent=n.title;$('noteBody').textContent=n.body;$('noteCount').textContent='📜 '+foundNotes.size+' / '+noteTotal+' 발견'+(isNew&&foundNotes.size>=noteTotal?' · 🏅 산타마을 탐험가 달성!':'');$('noteOverlay').classList.add('open')}
@@ -1929,49 +2026,67 @@ function updateMailPill(){$('mailPill').textContent=unread>0?'📬 새 편지 '+
 function letterCard(l){const c=document.createElement('div');c.className='letter'+(!l.read&&!l.mine&&l.kind!=='board'?' new':'');const h=document.createElement('div');h.className='letter-from';h.textContent=l.from+(l.mine?' · 내가 쓴 글':'');const b=document.createElement('div');b.className='letter-body';b.textContent=l.body;const t=document.createElement('div');t.className='letter-at';try{t.textContent=new Date(l.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch{t.textContent=''}c.append(h,b,t);return c}
 function emptyMsg(text){const p=document.createElement('p');p.className='post-empty';p.textContent=text;return p}
 function renderPost(){const inbox=$('postInbox'),board=$('postBoard');inbox.replaceChildren();board.replaceChildren();
-  if(!token||!postData){const m='🔒 개인 링크로 입장하면 우체통을 쓸 수 있어요.';inbox.append(emptyMsg(m));board.append(emptyMsg(m));return}
+  if(!token||!postData){inbox.append(emptyMsg('🔒 로그인하면 우체통을 쓸 수 있어요.'));board.append(emptyMsg('🔒 로그인하면 게시판을 볼 수 있어요.'));return}
   if(!postData.inbox.length)inbox.append(emptyMsg('아직 받은 편지가 없어요. 먼저 누군가에게 편지를 써볼까요? ✉️'));postData.inbox.forEach(l=>inbox.append(letterCard(l)));
   if(!postData.board.length)board.append(emptyMsg('게시판이 비어 있어요. 첫 글을 붙여주세요! 💬'));postData.board.forEach(l=>board.append(letterCard(l)));
   const sel=$('postTo');sel.replaceChildren();for(const p of postData.people){const o=document.createElement('option');o.value=p.id;o.textContent=p.name+' ('+p.group+')';sel.appendChild(o)}}
 async function loadPost(){if(!token)return;try{const r=await fetch('/api/letters?token='+encodeURIComponent(token),{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'오류');postData=d}catch(e){toast('우체통을 열지 못했어요: '+e.message)}}
 function showPostTab(tab){for(const b of document.querySelectorAll('#postTabs button'))b.classList.toggle('on',b.dataset.tab===tab);$('postInbox').style.display=tab==='inbox'?'block':'none';$('postBoard').style.display=tab==='board'?'block':'none';$('postWrite').style.display=tab==='write'?'block':'none';
   if(tab==='inbox'&&token&&unread>0){unread=0;updateMailPill();fetch('/api/letters?token='+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'read'})}).catch(()=>{})}}
-async function openPost(tab){$('postOverlay').classList.add('open');renderPost();showPostTab(tab);await loadPost();renderPost();showPostTab(tab)}
+let postMode='post';
+function setPostMode(mode){postMode=mode;const b=mode==='board';$('postEmoji').textContent=b?'💬':'📮';$('postOverline').textContent=b?'VILLAGE NOTICE BOARD':'SANTA VILLAGE POST';$('postTitle').textContent=b?'마을 게시판':'산타 우체통';
+  for(const t of document.querySelectorAll('#postTabs button')){const k=t.dataset.tab;t.style.display=(b?k!=='inbox':k!=='board')?'':'none';t.style.order=b&&k==='board'?'-1':'';if(k==='write')t.textContent=b?'✏️ 글 붙이기':'✏️ 편지 쓰기';if(k==='board')t.textContent='💬 게시글 보기'}
+  $('postKindWrap').style.display=b?'none':'block';const sel=$('postKind');for(const o of sel.options){o.hidden=o.disabled=!b&&o.value==='board'}sel.value=b?'board':(sel.value==='board'?'manitto':sel.value);syncPostForm();
+  $('postSend').textContent=b?'💬 게시판에 붙이기':'📮 편지 보내기';$('postBody').placeholder=b?'모두가 볼 수 있는 따뜻한 한마디를 남겨주세요 ✨':'마음을 담은 편지를 써주세요 ✨'}
+async function openPost(tab,mode){setPostMode(mode||(tab==='board'?'board':'post'));$('postOverlay').classList.add('open');renderPost();showPostTab(tab);await loadPost();renderPost();showPostTab(tab)}
 function syncPostForm(){const k=$('postKind').value;$('postToWrap').style.display=k==='direct'?'block':'none';$('postAnon').disabled=k==='manitto';if(k==='manitto')$('postAnon').checked=true}
 // 룰렛
 function spinRoulette(pool,final){return new Promise(done=>{const names=(pool||[]).filter(n=>n&&n!==final);if(!names.length){done();return}const el=$('rouletteName');$('rouletteHint').textContent='두근두근… 산타 룰렛이 돌아가는 중!';el.classList.remove('final');$('rouletteOverlay').classList.add('open');let i=0,delay=55,elapsed=0;
   (function tick(){el.textContent=names[i++%names.length];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');elapsed+=delay;delay*=elapsed>2400?1.2:elapsed>1400?1.08:1;
     if(delay>430){el.textContent=final;el.classList.add('final');$('rouletteHint').textContent='🎉 당신의 마니또가 정해졌어요!';setTimeout(()=>{$('rouletteOverlay').classList.remove('open');done()},1300);return}setTimeout(tick,delay)})()})}
-function nearHint(){if(!started)return'';if(inRange())return'';if(dist(MAILBOX)<2.7)return'[E] 📮 편지 쓰기';if(dist(BOARD)<2.9)return'[E] 💬 게시판 보기';
-  if(nearestOf(spots.filter(s=>s.kind!=='snow'&&!foundNotes.has(s.seq)),2.9))return'[E] 🔍 살펴보기';if(nearestOf(spots.filter(s=>s.kind==='snow'&&!hiddenGroups.has(s.gid)),3.4))return'[Space] ❄️ 눈 뿌리기';if(nearestOf(trees,2.7))return'[E] 🌲 나무 흔들기';
-  for(const p of otherPlayers.values())if(dist(p)<3.2)return'[F] 🔨 '+p.name+'님에게 뿅망치';return''}
+// 가까이 있는 것과 할 수 있는 동작 → [키, 이름, 실행함수]. 화면의 안내 버튼을 눌러도 같은 동작이 실행돼요
+function nearAction(){if(!started)return null;
+  if(inRange()&&!opened)return['E','🎁 비밀 선물 상자 열기',openGift];
+  if(dist(MAILBOX)<2.7)return['E','📮 우체통 열기',()=>openPost('write','post')];
+  if(dist(BOARD)<2.9)return['E','💬 게시판 보기',()=>openPost('board','board')];
+  const sp=nearestOf(spots.filter(s=>s.kind!=='snow'&&!foundNotes.has(s.seq)),2.9);if(sp)return['E','🔍 살펴보기',interact];
+  if(nearestOf(spots.filter(s=>s.kind==='snow'&&!hiddenGroups.has(s.gid)),3.4))return['Space','❄️ 눈 뿌리기',throwSnow];
+  if(nearestOf(trees,2.7))return['E','🌲 나무 흔들기',interact];
+  for(const p of otherPlayers.values())if(dist(p)<3.2)return['F','🔨 '+p.name+'님에게 뿅망치',bonk];return null}
+const isTouch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||'ontouchstart' in window;if(isTouch)document.documentElement.classList.add('touch');
+let curAction=null;
+function nearHint(){const a=nearAction();curAction=a;if(!a)return'';if(!isTouch&&a[2]===openGift)return'';return isTouch?a[1]+'  👆':'['+a[0]+'] '+a[1]}
 
 
 function shakeOf(gid){if(!shaking.has(gid))return null;const t=clock-shaking.get(gid);if(t>1){shaking.delete(gid);return null}const a=Math.sin(t*34)*.17*(1-t);return [a,a*.4]}
-function drawDynamic(pass){avatar();drawRemotes();drawFx();if(pass==='main')drawGlints()}
+function drawDynamic(pass){avatar();drawRemotes();drawFx();if(pass==='main'){drawGlints();drawDizzy()}}
 // 적응형 해상도: 프레임이 느린 기기에서는 렌더 해상도를 자동으로 낮춰 조작감을 유지
 let qScale=1,qAcc=0,qN=0,qT=0,dbgCam=null;const FIXEDQ=new URLSearchParams(location.search).has('fixedq');
-function adaptQuality(raw,ts){qAcc+=raw;qN++;if(ts-qT<1500)return;const avg=qAcc/Math.max(1,qN);if(avg>1/36&&qScale>.55)qScale=Math.max(.55,qScale-.15);else if(avg<1/55&&qScale<1)qScale=Math.min(1,qScale+.05);qAcc=0;qN=0;qT=ts}
-function render(ts){if(!last)last=ts;const raw=(ts-last)/1000;let dt=Math.min(raw,.035);last=ts;clock+=dt;if(raw>0&&raw<1&&!FIXEDQ)adaptQuality(raw,ts);move(dt);const width=canvas.clientWidth,height=canvas.clientHeight;let pr=Math.min(window.devicePixelRatio||1,lowQ?1.5:1.75)*qScale;if(canvas.width!==Math.floor(width*pr)||canvas.height!==Math.floor(height*pr)){canvas.width=Math.floor(width*pr);canvas.height=Math.floor(height*pr)}
+let slowStreak=0;
+function adaptQuality(raw,ts){qAcc+=raw;qN++;if(ts-qT<1500)return;const avg=qAcc/Math.max(1,qN);if(!lite&&litePref==null&&!liteParam&&qScale<=.56&&avg>1/30){if(++slowStreak>=2){setLite(true,false);toast('⚡ 화면이 느려서 가벼운 모드로 바꿨어요 (오른쪽 아래 버튼으로 끌 수 있어요)')}}else slowStreak=0;if(avg>1/36&&qScale>.55)qScale=Math.max(.55,qScale-.15);else if(avg<1/55&&qScale<1)qScale=Math.min(1,qScale+.05);qAcc=0;qN=0;qT=ts}
+function render(ts){if(!last)last=ts;const raw=(ts-last)/1000;let dt=Math.min(raw,.035);last=ts;clock+=dt;if(raw>0&&raw<1&&!FIXEDQ)adaptQuality(raw,ts);move(dt);const width=canvas.clientWidth,height=canvas.clientHeight;let pr=Math.min(window.devicePixelRatio||1,lite?(isMobile?1.25:1):(lowQ?1.5:1.75))*qScale;if(canvas.width!==Math.floor(width*pr)||canvas.height!==Math.floor(height*pr)){canvas.width=Math.floor(width*pr);canvas.height=Math.floor(height*pr)}
 let targetCam=started?[player.x+11,13.2,player.z+15]:[12.8,15.6,19],targetLook=started?[player.x*.9,1.0,player.z-1.2]:[0,1,2.2];if(dbgCam){targetCam=dbgCam[0];targetLook=dbgCam[1]}for(let j=0;j<3;j++){cam[j]+=(targetCam[j]-cam[j])*Math.min(1,dt*1.5);target[j]+=(targetLook[j]-target[j])*Math.min(1,dt*1.6)}if(camShake>0)camShake=Math.max(0,camShake-dt);const sh=camShake>0?[Math.sin(clock*60)*camShake*.6,Math.cos(clock*53)*camShake*.4,0]:[0,0,0];const eye=[cam[0]+sh[0],cam[1]+sh[1],cam[2]];let vp=mul(perspective(48*Math.PI/180,width/height,.1,260),lookAt(eye,target));
 updateRemotes(dt);updateFx(dt);
 if(R3&&!artErr){try{R3.render({vp,cam:eye,target,width,height,time:clock,hidden:hiddenGroups,shakeOf,dynamic:drawDynamic})}catch(e){artErr=e.message||String(e);console.error(e);document.documentElement.classList.remove('has3d');toast('⚠ 3D 그리기 오류: '+artErr)}}
-renderNameTags(vp,width,height);sendWorldMovement();requestAnimationFrame(render)}
+renderNameTags(vp,width,height);updatePops(vp,width,height);sendWorldMovement();requestAnimationFrame(render)}
 requestAnimationFrame(render);
-function startGame(){if($('start').disabled)return;started=true;$('intro').classList.add('hidden');$('hud').classList.add('show');toast('🎄 산타마을에 오신 걸 환영해요! 숲·눈밭·호수·골목에 쪽지가 숨어 있어요');connectWorld();loadNotes();updateNotePill();updateMailPill()}
+function startGame(){if($('start').disabled)return;started=true;$('intro').classList.add('hidden');$('hud').classList.add('show');toast('🎄 선도소프트 마니또 마을에 오신 걸 환영해요! 숲·눈밭·호수·골목에 쪽지가 숨어 있어요');connectWorld();loadNotes();updateNotePill();updateMailPill()}
+function setLite(on,save=true){lite=!!on;if(R3&&R3.setLite)R3.setLite(lite);qScale=1;updateLiteBtn();if(save){litePref=lite?'1':'0';try{localStorage.setItem('manittoLite',litePref)}catch{}}}
+function updateLiteBtn(){const b=$('liteBtn');if(b)b.textContent=lite?'⚡ 가벼운 모드 켜짐':'✨ 고화질 모드'}
+$('liteBtn').onclick=()=>{setLite(!lite);toast(lite?'⚡ 가벼운 모드: 그림자·불빛을 줄여 더 부드럽게 움직여요':'✨ 고화질 모드로 돌아왔어요')};updateLiteBtn();
 $('start').addEventListener('click',startGame);window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();const k=e.key.toLowerCase();if(k==='escape'){if($('resultOverlay').classList.contains('open'))closeModal();document.querySelectorAll('.overlay.open').forEach(o=>{if(o.id!=='rouletteOverlay')o.classList.remove('open')})}else if(started&&!anyModal()&&!e.repeat){if(k==='e')interact();else if(k===' ')throwSnow();else if(k==='f')bonk()}keys.add(k)});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
 let joyPointer=null;const joyEl=$('joystick');function joyMove(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy);if(len>41){dx=dx/len*41;dy=dy/len*41}joy.x=dx/41;joy.y=dy/41;$('stick').style.transform=`translate(${dx}px,${dy}px)`}joyEl.addEventListener('pointerdown',e=>{joyPointer=e.pointerId;joyEl.setPointerCapture(e.pointerId);joyMove(e);if(!started)startGame()});joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)joyMove(e)});function stopJoy(){joyPointer=null;joy.x=0;joy.y=0;$('stick').style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',stopJoy);joyEl.addEventListener('pointercancel',stopJoy);
-$('openGift').addEventListener('click',openGift);$('mobileOpen').addEventListener('click',()=>{if(!started)startGame();else interact()});$('mobileSnow').addEventListener('click',()=>{if(started)throwSnow()});$('mobileBonk').addEventListener('click',()=>{if(started)bonk()});
-$('notesPill').onclick=openNotebook;$('mailPill').onclick=()=>openPost(unread>0?'inbox':'board');$('notebookClose').onclick=()=>$('notebookOverlay').classList.remove('open');$('noteClose').onclick=()=>$('noteOverlay').classList.remove('open');$('postClose').onclick=()=>$('postOverlay').classList.remove('open');
+$('openGift').addEventListener('click',openGift);$('nearHint').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const a=nearAction();if(a&&!anyModal())a[2]()});$('mobileOpen').addEventListener('click',()=>{if(!started)startGame();else interact()});$('mobileSnow').addEventListener('click',()=>{if(started)throwSnow()});$('mobileBonk').addEventListener('click',()=>{if(started)bonk()});
+$('notesPill').onclick=openNotebook;$('mailPill').onclick=()=>openPost('inbox','post');$('boardPill').onclick=()=>openPost('board','board');$('notebookClose').onclick=()=>$('notebookOverlay').classList.remove('open');$('noteClose').onclick=()=>$('noteOverlay').classList.remove('open');$('postClose').onclick=()=>$('postOverlay').classList.remove('open');
 for(const b of document.querySelectorAll('#postTabs button'))b.onclick=()=>showPostTab(b.dataset.tab);$('postKind').onchange=syncPostForm;syncPostForm();
 $('postWrite').addEventListener('submit',async e=>{e.preventDefault();if(!token){toast('🔒 개인 링크로 입장하면 편지를 쓸 수 있어요.');return}const body=$('postBody').value.trim();if(!body){toast('편지 내용을 써주세요 ✏️');return}const kind=$('postKind').value,btn=$('postSend');btn.disabled=true;try{const r=await fetch('/api/letters?token='+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,to:$('postTo').value,anonymous:$('postAnon').checked,body}),cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'전송 실패');$('postBody').value='';toast(kind==='board'?'💬 게시판에 붙였어요!':kind==='manitto'?'🎅 마니또에게 몰래 편지를 보냈어요!':'✉️ 편지를 보냈어요!');await loadPost();renderPost();showPostTab(kind==='board'?'board':'write')}catch(err){toast('⚠ '+err.message)}finally{btn.disabled=false}});
-async function openGift(){if(opened)return;if(!inRange()){toast('상자 앞에서 열 수 있어요!');return}opened=true;toast('✨ 두근두근! 비밀 친구를 확인하는 중...');let name=receiver,pool=[];try{if(token){let r=await fetch('/api/reveal?token='+encodeURIComponent(token),{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error(data.error||'결과 확인 실패');name=data.recipient;actualMission=data.mission||actualMission;pool=data.pool||[];}else{pool=Array.from({length:14},(_,i)=>((demoNumber+i*5)%70+1)+'번')}}catch(e){opened=false;toast('결과를 불러오지 못했어요: '+e.message);return}if(!revealed)await spinRoulette(pool,name);receiver=name;$('resultName').textContent=receiver;$('resultMission').textContent=actualMission;$('resultOverlay').classList.add('open');refreshMissionStatus();$('openGift').classList.remove('visible');revealed=true;}
+async function openGift(){if(opened)return;if(!inRange()){toast('상자 앞에서 열 수 있어요!');return}opened=true;toast('✨ 두근두근! 비밀 친구를 확인하는 중...');let name=receiver,pool=[];try{if(token){let r=await fetch('/api/reveal?token='+encodeURIComponent(token),{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error(data.error||'결과 확인 실패');name=data.recipient;actualMission=data.mission||actualMission;pool=data.pool||[];}else{pool=Array.from({length:14},(_,i)=>((demoNumber+i*5)%70+1)+'번')}}catch(e){opened=false;toast('결과를 불러오지 못했어요: '+e.message);return}if(!revealed)await spinRoulette(pool,name);receiver=name;$('resultName').textContent=receiver;$('resultMission').textContent=actualMission;$('resultCommon').textContent=commonMissions.map((m,i)=>['①','②','③'][i]+' '+m).join('\n\n');$('resultOverlay').classList.add('open');refreshMissionStatus();$('openGift').classList.remove('visible');revealed=true;}
 function closeModal(){$('resultOverlay').classList.remove('open');opened=false} $('closeModal').addEventListener('click',closeModal);$('backWorld').addEventListener('click',closeModal);
-$('copyResult').addEventListener('click',async()=>{let s=`🎄 2026 마니또 월드\n나의 마니또 상대: ${receiver}\n미션: ${actualMission}\n선물 예산: 15,000원`;try{await navigator.clipboard.writeText(s);toast('📋 개인 결과를 복사했어요!')}catch{toast('브라우저에서 복사를 지원하지 않아요.')}});
-if(!token&&!new URLSearchParams(location.search).has('demo')){$('demoSelectWrap').style.display='none';$('start').style.display='none';$('start').disabled=true;$('loginWrap').style.display='block';$('welcome').textContent='이름 · 생년월일 · PIN으로 나만의 산타마을에 입장해요';fetch('/api/login',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d.ready)$('welcome').textContent='아직 마니또 추첨 전이에요. 운영자 안내를 기다려주세요! 🎄'}).catch(()=>{});}
-$('loginWrap').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn'),name=$('loginName').value.trim(),birth=$('loginBirth').value.replace(/\D/g,''),pin=$('loginPin').value.replace(/\D/g,'');if(!name||!(birth.length===6||birth.length===8)||pin.length!==4){toast('이름, 생년월일 6자리(예: 900315), PIN 4자리를 모두 입력해주세요.');return}btn.disabled=true;btn.textContent='🔎 명단 확인 중...';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,birth,pin}),cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'입장 실패');let saved=false;try{localStorage.setItem('manittoToken',d.token);saved=true}catch{}if(d.first)alert('🔐 PIN이 설정됐어요! 다음에 들어올 때도 같은 PIN '+pin.replace(/./g,'•')+' 을 입력해야 해요.');location.replace(saved?location.pathname:'/index.html?token='+encodeURIComponent(d.token))}catch(err){toast('⚠ '+err.message);btn.disabled=false;btn.textContent='🎄 산타마을 입장하기 →'}});
+$('copyResult').addEventListener('click',async()=>{let s=`🎄 2026 선도소프트 마니또 마을\n나의 마니또 상대: ${receiver}\n개인 미션: ${actualMission}\n공통 미션:\n${commonMissions.map((m,i)=>['①','②','③'][i]+' '+m).join('\n')}\n🎁 12월 31일 종무식에 15,000원 이하의 선물을 준비해주세요`;try{await navigator.clipboard.writeText(s);toast('📋 개인 결과를 복사했어요!')}catch{toast('브라우저에서 복사를 지원하지 않아요.')}});
+if(!token&&!new URLSearchParams(location.search).has('demo')){$('demoSelectWrap').style.display='none';$('start').style.display='none';$('start').disabled=true;$('loginWrap').style.display='block';$('welcome').textContent='이름 · 생일 4자리 · PIN으로 마니또 마을에 입장해요';fetch('/api/login',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d.ready)$('welcome').textContent='아직 마니또 추첨 전이에요. 운영자 안내를 기다려주세요! 🎄'}).catch(()=>{});}
+$('loginWrap').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn'),name=$('loginName').value.trim(),birth=$('loginBirth').value.trim(),pin=$('loginPin').value.replace(/\D/g,'');if(!name||![4,6,8].includes(birth.replace(/\D/g,'').length)||pin.length!==4){toast('이름, 생일 4자리(예: 1208), PIN 4자리를 모두 입력해주세요.');return}btn.disabled=true;btn.textContent='🔎 명단 확인 중...';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,birth,pin}),cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'입장 실패');let saved=false;try{localStorage.setItem('manittoToken',d.token);saved=true}catch{}if(d.first)alert('🔐 PIN이 설정됐어요! 다음에 들어올 때도 같은 PIN '+pin.replace(/./g,'•')+' 을 입력해야 해요.');location.replace(saved?location.pathname:'/index.html?token='+encodeURIComponent(d.token))}catch(err){toast('⚠ '+err.message);btn.disabled=false;btn.textContent='🎄 마니또 마을 입장하기 →'}});
 $('logoutBtn').onclick=()=>{try{localStorage.removeItem('manittoToken')}catch{}location.replace(location.pathname)};if(tokenFromStore)$('logoutBtn').style.display='block';
-if(token){$('demoSelectWrap').style.display='none';$('modePill').textContent='🔒 개인 비밀 입장';$('missionWarning').textContent='※ 인증은 운영자 서버에 저장됩니다. 사진에 타인의 개인정보가 보이지 않도록 확인해주세요.';fetch('/api/me?token='+encodeURIComponent(token),{cache:'no-store'}).then(async r=>{let d=await r.json();if(!r.ok)throw Error(d.error||'초대 링크 오류');playerName=d.name;actualMission=d.mission||actualMission;villageCfg=d.village||null;myPid='p-'+d.id;worldCapacity=d.capacity||worldCapacity;if(started)connectWorld();missionRecords=d.missionStatus||{0:d.status};if(Array.isArray(d.common)&&d.common.length)commonMissions=d.common;$('missionTask').textContent=actualMission;$('welcome').textContent=playerName+'님 전용 입장권 · 개인 링크는 비밀로!';$('start').textContent='🎄 '+playerName+'님, 산타마을 입장하기 →';refreshMissionStatus()}).catch(e=>{if(tokenFromStore){try{localStorage.removeItem('manittoToken')}catch{}location.replace(location.pathname);return}$('welcome').textContent='⚠ 유효하지 않은 초대 링크: '+e.message;$('start').disabled=true;$('start').style.opacity='.55'})}
+if(token){$('demoSelectWrap').style.display='none';$('modePill').textContent='🔒 개인 비밀 입장';$('missionWarning').textContent='※ 인증은 운영자 서버에 저장됩니다. 사진에 타인의 개인정보가 보이지 않도록 확인해주세요.';fetch('/api/me?token='+encodeURIComponent(token),{cache:'no-store'}).then(async r=>{let d=await r.json();if(!r.ok)throw Error(d.error||'초대 링크 오류');playerName=d.name;actualMission=d.mission||actualMission;villageCfg=d.village||null;myPid='p-'+d.id;worldCapacity=d.capacity||worldCapacity;if(started)connectWorld();missionRecords=d.missionStatus||{0:d.status};if(Array.isArray(d.common)&&d.common.length)commonMissions=d.common;$('missionTask').textContent=actualMission;$('welcome').textContent=playerName+'님 전용 입장권 · 개인 링크는 비밀로!';$('start').textContent='🎄 '+playerName+'님, 마니또 마을 입장하기 →';refreshMissionStatus()}).catch(e=>{if(tokenFromStore){try{localStorage.removeItem('manittoToken')}catch{}location.replace(location.pathname);return}$('welcome').textContent='⚠ 유효하지 않은 초대 링크: '+e.message;$('start').disabled=true;$('start').style.opacity='.55'})}
 function missionTextOf(slot){return slot===0?actualMission:commonMissions[slot-1]||''}
 function refreshMissionStatus(){const rec=missionRecords[missionSlot],status=rec?.status||'not_submitted';const labels={not_submitted:'📌 아직 인증 전이에요. 사진을 올려주세요!',pending:'🕒 인증 제출 완료! 운영자 확인을 기다리고 있어요.',approved:'🎉 운영자가 미션을 승인했어요!',rejected:'🔁 인증이 반려됐어요. 내용을 보완해 다시 제출해주세요.'};
   $('missionLabel').textContent=['나의 개인 미션','공통 미션 ① (모두 함께)','공통 미션 ② (모두 함께)'][missionSlot];$('missionTask').textContent=missionTextOf(missionSlot);
